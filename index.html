@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sihati-dz — Digital Healthcare Platform</title>
+<style>
+:root{--navy:#0b1f3a;--navy2:#13305c;--blue:#2f80ed;--sky:#eaf3ff;--bg:#f4f7fb;--line:#e1e8f2;--tx:#12263f;--mu:#6b7c93;--ok:#12a36b;--bad:#d64545;--r:14px;--amber:#e69a1a;--amber-bg:#fff4e0}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx)}
+small,.muted{color:var(--mu);font-size:12.5px}
+h2{font-size:24px}h3{font-size:16px;margin-bottom:12px}h4{margin:16px 0 8px}
+.mt{margin-top:18px}.grow{flex:1}
+/* Shell */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#cfe0f7;padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;font-size:20px;padding:4px 10px 22px}
+.brand svg{background:var(--blue);padding:6px;border-radius:10px;width:34px;height:34px}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;cursor:pointer;transition:.2s;position:relative}
+.side a:hover{background:rgba(255,255,255,.08)}
+.side a.on{background:var(--blue);color:#fff}
+.side .out{margin-top:auto}
+.main{display:flex;flex-direction:column;min-width:0}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:20px}
+.user{display:flex;gap:10px;align-items:center}.user small{display:block}
+.av{width:38px;height:38px;border-radius:50%;background:var(--sky);color:var(--blue);display:inline-grid;place-items:center;font-weight:700;flex:none}
+.av.lg{width:64px;height:64px;font-size:22px;background:var(--blue);color:#fff}
+.ib{background:none;border:0;cursor:pointer;color:var(--mu);font-size:20px}
+.menu{display:none}
+.content{padding:24px 28px;flex:1}
+footer{padding:14px 28px;color:var(--mu);font-size:12px;border-top:1px solid var(--line)}
+/* Cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 1px 3px rgba(11,31,58,.05)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:20px}
+.stat{display:flex;gap:14px;align-items:center}
+.stat .ico{width:46px;height:46px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
+.stat b{font-size:26px;display:block;line-height:1.1}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:16px}
+.act{list-style:none;padding:0}.act li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.act li:last-child{border:0}.act i{width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:7px;flex:none}.act small{display:block}
+/* Tables */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:start;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td small{display:block}
+tbody tr:hover{background:var(--sky)}
+.badge,.chip{display:inline-block;padding:2px 11px;border-radius:99px;font-size:12px;font-weight:600;vertical-align:middle}
+.Pending{background:#fff4e0;color:#b36b00}.Dispensed{background:#e2f7ee;color:#0b7a50}.Expired{background:#fdeaea;color:#b02a2a}
+.chip{background:var(--sky);color:var(--navy2);margin:0 6px 6px 0}.chip.bad{background:#fdeaea;color:#b02a2a}
+[dir=rtl] .chip{margin:0 0 6px 6px}
+/* Controls */
+.tb{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.search{flex:1;min-width:220px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--tx)}
+.tb select{width:auto}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.btn{display:inline-flex;gap:6px;align-items:center;justify-content:center;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover{background:#1f6dd6}.btn.ghost{background:#fff;color:var(--tx);border:1px solid var(--line)}.btn.ghost:hover{background:var(--sky)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn.ok{background:var(--ok)}.btn.ok:hover{background:#0e8c5b}.btn.bad{background:var(--bad)}.btn.bad:hover{background:#b02a2a}
+.empty{text-align:center;color:var(--mu);padding:36px 10px}.empty svg{opacity:.5;margin-bottom:6px}
+/* Forms & modal */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg label{font-size:13px;color:var(--mu);display:block}.fg label input,.fg label select,.fg label textarea{margin-top:4px;color:var(--tx);font-size:15px}
+.full{grid-column:1/-1}
+em{color:var(--bad);font-size:12px;font-style:normal;display:block;min-height:0}
+.ov{position:fixed;inset:0;background:rgba(11,31,58,.55);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.mb{background:#fff;border-radius:16px;padding:24px;width:min(720px,100%);max-height:92vh;overflow:auto}
+.mb h3{font-size:19px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.note{background:var(--sky);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:13px;display:none}.note:not(:empty){display:block}
+.medrow{display:grid;grid-template-columns:2fr 1.2fr 1.4fr 1fr 2fr auto;gap:8px;margin-bottom:8px;align-items:center}
+#toast{position:fixed;bottom:24px;inset-inline-end:24px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;z-index:99;max-width:90vw}
+#toast.show{opacity:1;transform:none}#toast.err{background:var(--bad)}
+/* Patient profile */
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:22px;margin-top:14px}
+.hero p{color:#b9d0ee}.blood{background:#fff;color:#b02a2a;font-weight:800;border-radius:12px;padding:8px 16px;font-size:20px}
+dl{display:grid;grid-template-columns:130px 1fr;gap:8px 12px}dt{color:var(--mu);font-size:13px}dd{margin:0;overflow-wrap:anywhere}
+.hist{padding-inline-start:18px}.hist li{margin-bottom:4px}
+.rxc{margin-bottom:16px}.rxh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rxd{text-align:end}.rxd small{display:block}.rxf{margin-top:14px;display:flex;align-items:center;gap:12px}
+.okt{color:var(--ok)}.badt{color:var(--bad)}
+.patbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+/* Login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,var(--navy2),var(--navy))}
+.lbox{background:#fff;border-radius:20px;padding:32px;width:min(860px,100%)}
+.lt{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.lt .brand{color:var(--navy);padding:0}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0}
+.role{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:start;cursor:pointer;font:inherit;transition:.2s;display:flex;flex-direction:column;gap:6px}
+.role:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 8px 24px rgba(47,128,237,.18)}
+.role .ico{width:50px;height:50px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;margin-bottom:6px}
+.role b{font-size:17px}.note2{font-size:12.5px;color:var(--mu);background:var(--sky);padding:10px 14px;border-radius:10px}
+.tl{list-style:none;padding:0;margin:0 6px;border-inline-start:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px;padding-inline-start:20px}
+.tl li:before{content:"";position:absolute;inset-inline-start:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid #fff}
+.tl li.rx:before{background:var(--ok)}.tl time{font-size:12px;color:var(--mu);font-weight:600}.tl p{margin:2px 0}.tl small{display:block}
+.lbox.sm{width:min(420px,100%)}.lbox label{display:block;font-size:13px;color:var(--mu);margin-top:14px}.lbox label input{margin-top:4px;color:var(--tx);font-size:15px}
+.lbox form .btn{width:100%;margin:16px 0 12px}.lbox .note{margin:0 0 12px}.lbox>a,.lbox form>a{font-size:13px;color:var(--blue);text-decoration:none}
+a.role,a.brand{text-decoration:none}a.role{color:inherit}.role code{margin-top:6px;color:var(--blue);font-size:12px}
+.rf label{display:block;font-size:13px;color:var(--mu);margin-top:10px}.rf label input,.rf label select,.rf label textarea{margin-top:4px;color:var(--tx);font-size:15px}.rf .mg label{margin-top:0}
+.mb.wide{width:min(880px,100%)}
+.rxhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.pc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--sky);border-radius:12px;padding:12px 14px;margin-top:12px}.pc:empty{display:none}
+.mrow{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fbfdff}
+.mn{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;margin-top:20px}
+.mg{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mw{grid-column:span 2}.m3{grid-column:span 3}.aw{color:var(--bad);font-size:12px;grid-column:1/-1}
+.ord{border:1px solid var(--line);border-radius:12px;padding:26px;background:#fff}
+.oh{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid var(--navy);padding-bottom:12px;margin-bottom:12px}
+.ol{display:flex;gap:8px;align-items:center;color:var(--navy);font-weight:800;font-size:18px;height:fit-content}.ol svg{background:var(--blue);color:#fff;border-radius:8px;padding:5px}
+.om{display:flex;gap:18px;flex-wrap:wrap;background:var(--sky);padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:13px}.ord p{margin:6px 0}
+.omd{padding-inline-start:22px;margin:14px 0}.omd li{margin-bottom:12px}
+.osg{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:26px;border-top:1px dashed var(--line);padding-top:12px}
+.dt{white-space:nowrap;color:var(--mu);font-size:13px}
+@media(max-width:640px){.mg{grid-template-columns:1fr 1fr}.m3{grid-column:span 2}}
+@media print{body>:not(#modal){display:none!important}.ov{position:static;display:block;background:none;padding:0}.mb{max-height:none;width:100%;padding:0}.acts{display:none}.ord{border:0}}
+.bars .br{display:grid;grid-template-columns:130px 1fr 36px;gap:10px;align-items:center;margin-bottom:9px;font-size:13px}.bars .br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br b{text-align:end}
+.bt{background:var(--sky);border-radius:99px;height:10px;overflow:hidden}.bt i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.cols{display:flex;gap:10px;height:190px}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;min-width:0}.col b{font-size:13px}.col span{color:var(--mu)}
+.cb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}.cb i{display:block;width:64%;min-height:3px;background:linear-gradient(#6aa9f5,var(--blue));border-radius:6px 6px 0 0}
+/* Responsive */
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .side{position:fixed;z-index:40;width:250px;inset-block:0;inset-inline-start:0;transform:translateX(-100%);transition:.25s}
+ [dir=rtl] .side{transform:translateX(100%)}.side.open{transform:none!important}
+ .menu{display:block}.two{grid-template-columns:1fr}.content{padding:18px 14px}header{padding:10px 14px}
+ .user div,.dt{display:none}
+}
+@media(max-width:640px){.fg{grid-template-columns:1fr}.medrow{grid-template-columns:1fr 1fr}.medrow input:first-child{grid-column:1/-1}dl{grid-template-columns:105px 1fr}}
+
+/* Medication catalog */
+.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;max-height:300px;overflow-y:auto;padding:4px;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.cat-item{border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;transition:.15s;background:#fff}
+.cat-item:hover,.cat-item.sel{border-color:var(--blue);background:var(--sky)}
+.cat-item b{display:block;font-size:13px}
+.cat-item small{font-size:11px;color:var(--mu);display:block}
+.cat-item .badge{font-size:10px;padding:1px 8px;margin-top:3px}
+.cat-search{display:flex;gap:8px;margin-top:8px}
+.mrow .cat-hint{font-size:11px;color:var(--mu);margin-top:2px}
+.hist-detail{background:#fbfdff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px}
+.hist-detail dl{grid-template-columns:90px 1fr;font-size:13px}
+.hist-detail dt{font-size:12px}
+
+/* Language settings page */
+.lang-page{max-width:560px;margin:0 auto;padding-top:8px}
+.lang-page .lang-back{margin-bottom:20px}
+.lang-page h2{font-size:26px;margin-bottom:4px;letter-spacing:-.01em}
+.lang-page .sub{color:var(--mu);margin-bottom:28px;font-size:14px}
+.lang-options{display:flex;flex-direction:column;gap:10px}
+.lang-option{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:.2s;background:#fff}
+.lang-option:hover{border-color:#c9d7ea;background:#fafcff}
+.lang-option.on{border-color:var(--blue);background:#f3f8ff;box-shadow:0 4px 16px rgba(47,128,237,.10)}
+.lang-option .flag{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;flex:none;letter-spacing:.02em}
+.lang-option .flag.en{background:linear-gradient(135deg,#012169,#3b5aa3)}
+.lang-option .flag.ar{background:linear-gradient(135deg,#006233,#2e9e6b)}
+.lang-option .flag.fr{background:linear-gradient(135deg,#0055A4,#5b8fc9)}
+.lang-option .info{flex:1;min-width:0}
+.lang-option .info b{display:block;font-size:15.5px;font-weight:600}
+.lang-option .info small{color:var(--mu);font-size:12.5px;display:block;margin-top:1px}
+.lang-option .check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;color:transparent;transition:.2s}
+.lang-option.on .check{background:var(--blue);border-color:var(--blue);color:#fff}
+.lang-note{margin-top:22px;font-size:12.5px;color:var(--mu);text-align:center}
+.side .lang-link{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* RECEPTION */
+.reception-hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:28px;margin-bottom:20px}
+.reception-hero h2{color:#fff;margin-bottom:4px}
+.reception-hero p{color:#b9d0ee;font-size:14px}
+.reception-form{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.reception-form input{flex:1;min-width:260px;padding:14px 18px;font-size:17px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.95);border-radius:12px;letter-spacing:.04em}
+.reception-form input:focus{outline:2px solid var(--blue);border-color:transparent;background:#fff}
+.reception-form .btn{padding:14px 28px;font-size:16px;border-radius:12px}
+.req-card{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff;flex-wrap:wrap;transition:.2s}
+.req-card:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(11,31,58,.06)}
+.req-card .pinfo{flex:1;min-width:200px}
+.req-card .pinfo b{display:block;font-size:15px}
+.req-card .pinfo small{color:var(--mu);font-size:12.5px}
+.req-card .req-time{font-size:12px;color:var(--mu);white-space:nowrap}
+.req-actions{display:flex;gap:8px;flex-wrap:wrap}
+.req-status{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.req-status.waiting{background:var(--amber-bg);color:#b36b00}
+.req-status.accepted{background:#e2f7ee;color:#0b7a50}
+.req-status.declined{background:#fdeaea;color:#b02a2a}
+.req-status.done{background:var(--sky);color:var(--navy2)}
+.queue-alert{background:linear-gradient(90deg,#fff8e6,#fffdf7);border:1px solid #f0d9a8;border-left:4px solid var(--amber);border-radius:12px;padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.queue-alert .ico{width:40px;height:40px;border-radius:10px;background:var(--amber-bg);color:var(--amber);display:grid;place-items:center;flex:none}
+.queue-alert b{font-size:15px}.queue-alert small{display:block;color:var(--mu)}
+.queue-alert .btn{margin-inline-start:auto}
+.side a .nav-badge{position:absolute;top:6px;inset-inline-end:10px;min-width:20px;height:20px;border-radius:10px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--navy)}
+.side a.on .nav-badge{box-shadow:0 0 0 2px var(--blue)}
+.side a .nav-badge.pulse{animation:badgePulse 1.6s infinite}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 0 2px var(--navy),0 0 0 4px rgba(214,69,69,.35)}50%{box-shadow:0 0 0 2px var(--navy),0 0 0 7px rgba(214,69,69,0)}}
+
+/* HISTORY */
+.hist-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.hist-toolbar .search{flex:1;min-width:220px}
+.hist-toolbar .date-range{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.hist-toolbar .date-range label{font-size:12px;color:var(--mu);white-space:nowrap;margin:0}
+.hist-toolbar .date-range input{padding:6px 8px;border-radius:8px;font-size:13px;width:auto}
+.hist-toolbar .quick{display:flex;gap:6px;flex-wrap:wrap}
+.hist-toolbar .quick .btn{padding:7px 12px;font-size:12.5px}
+.hist-toolbar .quick .btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.day-group{margin-bottom:18px}
+.day-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,var(--sky),#fff);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.2s;margin-bottom:8px}
+.day-head:hover{border-color:var(--blue)}
+.day-head .dico{width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none;font-weight:800;font-size:14px;line-height:1}
+.day-head .dico .dw{font-size:9px;font-weight:600;opacity:.85;display:block}
+.day-head .dinfo{flex:1}
+.day-head .dinfo b{display:block;font-size:15px}
+.day-head .dinfo small{color:var(--mu);font-size:12.5px}
+.day-head .dcount{display:flex;gap:6px;flex-wrap:wrap}
+.day-head .dcount .chip{margin:0}
+.day-head .toggle{color:var(--mu);transition:.2s;flex:none}
+.day-head.open .toggle{transform:rotate(180deg)}
+.day-body{padding:4px 0 4px 4px;display:none}
+.day-body.open{display:block}
+.hist-item{display:flex;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;align-items:flex-start;transition:.15s}
+.hist-item:hover{border-color:var(--blue);box-shadow:0 3px 12px rgba(11,31,58,.05)}
+.hist-item .hi-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--sky);color:var(--blue)}
+.hist-item .hi-ico.rx{background:#e2f7ee;color:#0b7a50}
+.hist-item .hi-ico.visit{background:var(--amber-bg);color:#b36b00}
+.hist-item .hi-main{flex:1;min-width:0}
+.hist-item .hi-main b{font-size:14.5px;display:block}
+.hist-item .hi-main .hi-sub{color:var(--mu);font-size:12.5px;margin-top:2px}
+.hist-item .hi-main .hi-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px}
+.hist-item .hi-side{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none}
+.hist-item .hi-time{font-size:12px;color:var(--mu);white-space:nowrap}
+.hist-item .hi-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hist-item .hi-expand{display:none;width:100%;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.hist-item.open .hi-expand{display:block}
+.hist-item .hi-expand dl{grid-template-columns:100px 1fr;font-size:13px}
+.hist-empty{padding:40px 10px;text-align:center;color:var(--mu)}
+
+/* CLEAN LOGIN */
+.login-clean{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 30% 20%,var(--navy2),var(--navy))}
+.login-card{background:#fff;border-radius:22px;width:min(440px,100%);padding:36px 34px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.login-card .lc-brand{display:flex;justify-content:center;margin-bottom:6px}
+.login-card .lc-brand svg{background:var(--blue);color:#fff;padding:9px;border-radius:14px;width:46px;height:46px}
+.login-card .lc-title{text-align:center;font-size:22px;font-weight:700;margin-top:14px}
+.login-card .lc-sub{text-align:center;color:var(--mu);font-size:13.5px;margin-top:4px;margin-bottom:26px}
+.login-card .lc-field{margin-bottom:16px}
+.login-card .lc-field label{display:block;font-size:13px;font-weight:600;color:var(--tx);margin-bottom:6px}
+.login-card .lc-field input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fbfdff}
+.login-card .lc-field input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(47,128,237,.12)}
+.login-card .lc-hint{font-size:12px;color:var(--mu);margin-top:-8px;margin-bottom:16px}
+.login-card .lc-err{font-size:12.5px;color:var(--bad);min-height:18px;margin-bottom:6px}
+.login-card .lc-btn{width:100%;padding:14px;font-size:15.5px;border-radius:12px;margin-top:2px}
+.login-card .lc-demo{margin-top:20px;background:var(--sky);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--mu);text-align:center}
+.login-card .lc-demo b{color:var(--tx)}
+.login-card .lc-note{margin-top:16px;font-size:11.5px;color:var(--mu);text-align:center;line-height:1.5}
+.login-card .lc-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);cursor:pointer;margin-bottom:18px;text-decoration:none}
+.login-card .lc-back:hover{color:var(--blue)}
+.login-wrap{position:relative}
+.reception-entry{text-align:center}
+.reception-entry .big-ico{width:64px;height:64px;border-radius:18px;background:var(--sky);color:var(--blue);display:grid;place-items:center;margin:0 auto 16px}
+.reception-entry h2{font-size:20px;margin-bottom:6px}
+.reception-entry p{color:var(--mu);font-size:13.5px;margin-bottom:22px}
+.reception-entry .btn{width:100%;padding:14px;font-size:15.5px;border-radius:12px}
+/* home role chooser */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
+.home-role{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;gap:8px;text-align:start;text-decoration:none;color:var(--tx)}
+.home-role:hover{border-color:var(--blue);box-shadow:0 10px 28px rgba(47,128,237,.14);transform:translateY(-2px)}
+.home-role .ico{width:48px;height:48px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;margin-bottom:4px}
+.home-role b{font-size:16px}
+.home-role small{color:var(--mu);font-size:12.5px;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script src="data.js"></script>
+<script>
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const hhmm=()=>new Date().toTimeString().slice(0,5),stamp=()=>today()+' '+hhmm();
+const addDays=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const until=r=>r.until||addDays(r.date,30);
+const expire=()=>DB.prescriptions.forEach(r=>{if(r.status==='Pending'&&until(r)<today())r.status='Expired'});
+const age=d=>Math.floor((Date.now()-new Date(d))/31557600000);
+const initials=n=>n.replace(/^Dr\.?\s+/,'').split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const pt=id=>DB.patients.find(p=>p.id===id),dr=id=>DB.doctors.find(d=>d.id===id),phm=id=>DB.pharmacies.find(p=>p.id===id);
+const findP=v=>DB.patients.find(p=>p.id.toLowerCase()===v.trim().toLowerCase()||p.name.toLowerCase()===v.trim().toLowerCase());
+const byDate=(a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id);
+const log=m=>DB.activity.unshift({t:stamp(),m});
+const I={grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 0 0-7-7l-10 10a4.95 4.95 0 0 0 7 7zM8.5 8.5l7 7"/>',
+out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+pulse:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',store:'<path d="M3 9l1-5h16l1 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+chevron:'<path d="m6 9 6 6 6-6"/>',filter:'<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>',arrowLeft:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',idcard:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+
+/* ---------- Reception data ---------- */
+if(!DB.receptionQueue) DB.receptionQueue=[];
+const nextReqId=()=>'RQ-'+(DB.receptionQueue.length+1+Math.floor(Math.random()*1000));
+const waitingReqs=()=>DB.receptionQueue.filter(r=>r.status==='waiting');
+
+/* ---------- i18n ---------- */
+const L={
+en:{tagline:'Your health, one Medical ID',choose:'Choose your portal',admin:'Administrator',doctor:'Doctor',pharmacy:'Pharmacy',patient:'Patient',reception:'Reception',
+dashboard:'Dashboard',history:'History',patients:'Patients',doctors:'Doctors',pharmacies:'Pharmacies',prescriptions:'Prescriptions',lookup:'Prescription Lookup',
+search:'Search by full name or Medical ID…',add:'Register patient',newRx:'New prescription',save:'Save',cancel:'Cancel',logout:'Sign out',view:'View',edit:'Edit',
+Pending:'Pending',Dispensed:'Dispensed',Expired:'Expired',dispense:'Confirm dispensed',activity:'Recent activity',empty:'No results found',
+note:'Demo prototype — fictional data only. No real authentication, encryption or secure storage.',
+rd_admin:'Register patients, manage doctors & pharmacies, monitor activity.',rd_doctor:'Search patients, view medical files and issue digital prescriptions.',rd_pharmacy:'Find prescriptions by Medical ID and confirm dispensing.',rd_patient:'See your current and previous prescriptions with your Medical ID and access code.',rd_reception:'Register incoming patients and send them to the doctor queue.',
+medCatalog:'Medication catalog',dosage:'Dosage',frequency:'Frequency',duration:'Duration',instructions:'Instructions',drugSearch:'Search by name or class…',allergies:'Allergies',noAllergy:'No known allergies',prescribe:'Prescribe',selectMed:'Select a medication to auto-fill',
+languageSettings:'Paramètre de langue',languageSettingsSub:'Choose your preferred language for the interface.',back:'Back',selected:'Selected',
+lang_en:'English',lang_ar:'العربية',lang_fr:'Français',
+lang_en_desc:'Use the platform in English',lang_ar_desc:'استخدم المنصة باللغة العربية',lang_fr_desc:'Utilisez la plateforme en français',
+recTitle:'Reception — Patient Check-in',recSub:'Enter the patient Medical ID to place them in the doctor queue.',recPlaceholder:'Enter Medical ID, e.g. SID-2025-10482',recSend:'Send to doctor',
+recQueue:'Doctor queue',recWaiting:'Waiting',recAccepted:'Accepted',recDeclined:'Declined',recNoQueue:'No patients in the queue yet.',recRecent:'Recent check-ins',
+recFound:'Patient found',recNotFound:'No patient found with this Medical ID.',recSent:'Patient sent to doctor queue',recAlreadyWaiting:'This patient is already waiting in the queue.',
+recToday:'Patients today',recInQueue:'In queue',recSeenToday:'Seen today',recSentToday:'Sent today',recQueueEmpty:'The queue is empty.',
+recPatient:'Patient',recTime:'Time',recStatus:'Status',recNote:'Note (optional)',recNotePh:'e.g. fever, follow-up, urgent',
+waiting:'Waiting',accepted:'Accepted',declined:'Declined',done:'Done',accept:'Accept',decline:'Decline',markDone:'Mark done',callIn:'Call in',
+queueAlert:'patient(s) waiting in your queue',viewQueue:'View queue',
+doctorQueue:'Patient queue',doctorQueueSub:'Patients sent by reception, waiting for your approval.',
+noRequests:'No incoming requests.',acceptReq:'Accept patient',declineReq:'Decline',reqAccepted:'Patient accepted — they can now be seen.',reqDeclined:'Request declined.',
+reqAcceptedNote:'Accepted by you — patient is in your queue.',reqDeclinedNote:'Declined by you.',
+queue:'Queue',requestFrom:'From reception at',requestAccepted:'Accepted at',requestDeclined:'Declined',
+sendNote:'Note to doctor',sendNotePh:'Optional message for the doctor…',sendSuccess:'Request sent to doctor. Patient will wait until accepted.',
+myQueueStatus:'My queue status',waitingForDoctor:'Waiting for the doctor to accept you…',youAreAccepted:'The doctor has accepted you. Please proceed.',youAreDeclined:'Your request was declined. Please speak to reception.',noActiveRequest:'You have no active queue request.',
+histTitle:'History — by day',histSub:'Browse activity by date. Click a day to expand and inspect details.',
+all:'All',prescriptionsFilter:'Prescriptions',visitsFilter:'Consultations',dispensedFilter:'Dispensed',
+today:'Today',yesterday:'Yesterday',thisWeek:'This week',thisMonth:'This month',custom:'Custom',
+from:'From',to:'To',clear:'Clear',showing:'Showing',actions:'actions',
+searchHist:'Search by patient, Rx ID, diagnosis…',expand:'Details',collapse:'Hide',
+noHist:'No activity found for this period.',noHistSearch:'No activity matches your search.',
+details:'Details',patient:'Patient',doctor:'Doctor',diagnosis:'Diagnosis',medications:'Medications',dispensedOn:'Dispensed on',by:'by',
+issued:'Issued',consultation:'Consultation',type:'Type',status:'Status',notes:'Notes',
+backToAll:'All days',myHealthFile:'My health file',
+loginTitle:'Sign in',loginChooseRole:'Choose your role',loginNameDoctor:'Full name (without "Dr.")',loginNamePatient:'Medical ID',loginNamePharmacy:'Pharmacist full name',loginNameAdmin:'Full name',
+loginPass:'Password',loginCode:'Access code (5 digits)',loginSubmit:'Sign in',loginBack:'Back to roles',loginDemo:'Demo',loginNoDr:'Enter your name exactly as registered — without the "Dr." prefix.',
+enterReception:'Enter reception',receptionNoLogin:'No login needed — go straight to the reception desk.',welcome:'Welcome'},
+ar:{tagline:'صحتك، برقم طبي واحد',choose:'اختر بوابتك',admin:'المدير',doctor:'طبيب',pharmacy:'صيدلية',patient:'مريض',reception:'الاستقبال',
+dashboard:'لوحة التحكم',history:'السجل',patients:'المرضى',doctors:'الأطباء',pharmacies:'الصيدليات',prescriptions:'الوصفات',lookup:'البحث عن وصفة',
+search:'ابحث بالاسم الكامل أو الرقم الطبي…',add:'تسجيل مريض',newRx:'وصفة جديدة',save:'حفظ',cancel:'إلغاء',logout:'تسجيل الخروج',view:'عرض',edit:'تعديل',
+Pending:'قيد الانتظار',Dispensed:'تم الصرف',Expired:'منتهية',dispense:'تأكيد الصرف',activity:'النشاط الأخير',empty:'لا توجد نتائج',
+note:'نموذج تجريبي — بيانات وهمية فقط. لا توجد مصادقة أو تشفير أو تخزين آمن حقيقي.',
+rd_admin:'تسجيل المرضى وإدارة الأطباء والصيدليات ومراقبة النشاط.',rd_doctor:'البحث عن المرضى وعرض ملفاتهم وإصدار وصفات رقمية.',rd_pharmacy:'البحث عن الوصفات بالرقم الطبي وتأكيد الصرف.',rd_patient:'اطّلع على وصفاتك الحالية والسابقة برقمك الطبي ورمز الدخول.',rd_reception:'تسجيل المرضى الوافدين وإرسالهم إلى قائمة الطبيب.',
+medCatalog:'دليل الأدوية',dosage:'الجرعة',frequency:'التكرار',duration:'المدة',instructions:'التعليمات',drugSearch:'ابحث بالاسم أو الفئة…',allergies:'الحساسية',noAllergy:'لا توجد حساسية معروفة',prescribe:'وصف',selectMed:'اختر دواءً لتعبئة الحقول تلقائيًا',
+languageSettings:'إعدادات اللغة',languageSettingsSub:'اختر لغتك المفضلة لواجهة المنصة.',back:'رجوع',selected:'محدد',
+lang_en:'English',lang_ar:'العربية',lang_fr:'Français',
+lang_en_desc:'استخدم المنصة باللغة الإنجليزية',lang_ar_desc:'استخدم المنصة باللغة العربية',lang_fr_desc:'استخدم المنصة باللغة الفرنسية',
+recTitle:'الاستقبال — تسجيل المرضى',recSub:'أدخل الرقم الطبي للمريض لإضافته إلى قائمة الطبيب.',recPlaceholder:'أدخل الرقم الطبي، مثل SID-2025-10482',recSend:'إرسال إلى الطبيب',
+recQueue:'قائمة الطبيب',recWaiting:'في الانتظار',recAccepted:'مقبول',recDeclined:'مرفوض',recNoQueue:'لا يوجد مرضى في القائمة بعد.',recRecent:'آخر التسجيلات',
+recFound:'تم العثور على المريض',recNotFound:'لا يوجد مريض بهذا الرقم الطبي.',recSent:'تم إرسال المريض إلى قائمة الطبيب',recAlreadyWaiting:'هذا المريض في قائمة الانتظار بالفعل.',
+recToday:'مرضى اليوم',recInQueue:'في القائمة',recSeenToday:'تم فحصهم اليوم',recSentToday:'أُرسلوا اليوم',recQueueEmpty:'القائمة فارغة.',
+recPatient:'المريض',recTime:'الوقت',recStatus:'الحالة',recNote:'ملاحظة (اختياري)',recNotePh:'مثل حمى، متابعة، عاجل',
+waiting:'في الانتظار',accepted:'مقبول',declined:'مرفوض',done:'منتهي',accept:'قبول',decline:'رفض',markDone:'إنهاء',callIn:'دخول',
+queueAlert:'مريض في قائمتك',viewQueue:'عرض القائمة',
+doctorQueue:'قائمة المرضى',doctorQueueSub:'المرضى المرسلون من الاستقبال، في انتظار موافقتك.',
+noRequests:'لا توجد طلبات واردة.',acceptReq:'قبول المريض',declineReq:'رفض',reqAccepted:'تم قبول المريض — يمكن استقباله الآن.',reqDeclined:'تم رفض الطلب.',
+reqAcceptedNote:'مقبول من قبلك — المريض في قائمتك.',reqDeclinedNote:'مرفوض من قبلك.',
+queue:'القائمة',requestFrom:'من الاستقبال في',requestAccepted:'تم القبول في',requestDeclined:'تم الرفض',
+sendNote:'ملاحظة للطبيب',sendNotePh:'رسالة اختيارية للطبيب…',sendSuccess:'تم إرسال الطلب إلى الطبيب. سينتظر المريض حتى القبول.',
+myQueueStatus:'حالة قائمتي',waitingForDoctor:'في انتظار قبول الطبيب…',youAreAccepted:'قبلك الطبيب. يرجى التوجه.',youAreDeclined:'تم رفض طلبك. يرجى مراجعة الاستقبال.',noActiveRequest:'لا يوجد طلب نشط في قائمتك.',
+histTitle:'السجل — حسب اليوم',histSub:'تصفح النشاط حسب التاريخ. انقر على يوم للتوسيع وعرض التفاصيل.',
+all:'الكل',prescriptionsFilter:'الوصفات',visitsFilter:'الاستشارات',dispensedFilter:'تم الصرف',
+today:'اليوم',yesterday:'أمس',thisWeek:'هذا الأسبوع',thisMonth:'هذا الشهر',custom:'مخصص',
+from:'من',to:'إلى',clear:'مسح',showing:'عرض',actions:'إجراء',
+searchHist:'ابحث بالمريض أو رقم الوصفة أو التشخيص…',expand:'التفاصيل',collapse:'إخفاء',
+noHist:'لا يوجد نشاط في هذه الفترة.',noHistSearch:'لا يوجد نشاط يطابق بحثك.',
+details:'التفاصيل',patient:'المريض',doctor:'الطبيب',diagnosis:'التشخيص',medications:'الأدوية',dispensedOn:'تم الصرف في',by:'بواسطة',
+issued:'صادرة',consultation:'استشارة',type:'النوع',status:'الحالة',notes:'ملاحظات',
+backToAll:'كل الأيام',myHealthFile:'ملفي الصحي',
+loginTitle:'تسجيل الدخول',loginChooseRole:'اختر دورك',loginNameDoctor:'الاسم الكامل (بدون "Dr.")',loginNamePatient:'الرقم الطبي',loginNamePharmacy:'اسم الصيدلي الكامل',loginNameAdmin:'الاسم الكامل',
+loginPass:'كلمة المرور',loginCode:'رمز الدخول (5 أرقام)',loginSubmit:'دخول',loginBack:'العودة للأدوار',loginDemo:'تجريبي',loginNoDr:'أدخل اسمك كما هو مسجل — بدون بادئة "Dr.".',
+enterReception:'دخول الاستقبال',receptionNoLogin:'لا حاجة لتسجيل الدخول — انتقل مباشرة إلى مكتب الاستقبال.',welcome:'مرحبًا'},
+fr:{tagline:'Votre santé, un seul identifiant médical',choose:'Choisissez votre portail',admin:'Administrateur',doctor:'Médecin',pharmacy:'Pharmacie',patient:'Patient',reception:'Réception',
+dashboard:'Tableau de bord',history:'Historique',patients:'Patients',doctors:'Médecins',pharmacies:'Pharmacies',prescriptions:'Ordonnances',lookup:'Recherche d\'ordonnance',
+search:'Rechercher par nom complet ou identifiant médical…',add:'Enregistrer un patient',newRx:'Nouvelle ordonnance',save:'Enregistrer',cancel:'Annuler',logout:'Déconnexion',view:'Voir',edit:'Modifier',
+Pending:'En attente',Dispensed:'Délivrée',Expired:'Expirée',dispense:'Confirmer la délivrance',activity:'Activité récente',empty:'Aucun résultat',
+note:'Prototype de démonstration — données fictives uniquement. Aucune authentification, chiffrement ou stockage sécurisé réel.',
+rd_admin:'Enregistrer des patients, gérer les médecins et pharmacies, suivre l\'activité.',rd_doctor:'Rechercher des patients, consulter les dossiers et émettre des ordonnances numériques.',rd_pharmacy:'Trouver des ordonnances par identifiant médical et confirmer la délivrance.',rd_patient:'Consultez vos ordonnances actuelles et passées avec votre identifiant médical et code d\'accès.',rd_reception:'Enregistrer les patients entrants et les envoyer à la file du médecin.',
+medCatalog:'Catalogue de médicaments',dosage:'Posologie',frequency:'Fréquence',duration:'Durée',instructions:'Instructions',drugSearch:'Rechercher par nom ou classe…',allergies:'Allergies',noAllergy:'Aucune allergie connue',prescribe:'Prescrire',selectMed:'Sélectionnez un médicament pour remplir automatiquement',
+languageSettings:'Paramètre de langue',languageSettingsSub:'Choisissez votre langue préférée pour l\'interface.',back:'Retour',selected:'Sélectionné',
+lang_en:'English',lang_ar:'العربية',lang_fr:'Français',
+lang_en_desc:'Utilisez la plateforme en anglais',lang_ar_desc:'Utilisez la plateforme en arabe',lang_fr_desc:'Utilisez la plateforme en français',
+recTitle:'Réception — Enregistrement des patients',recSub:'Saisissez l\'identifiant médical du patient pour l\'ajouter à la file du médecin.',recPlaceholder:'Identifiant médical, ex. SID-2025-10482',recSend:'Envoyer au médecin',
+recQueue:'File du médecin',recWaiting:'En attente',recAccepted:'Accepté',recDeclined:'Refusé',recNoQueue:'Aucun patient dans la file pour l\'instant.',recRecent:'Enregistrements récents',
+recFound:'Patient trouvé',recNotFound:'Aucun patient avec cet identifiant médical.',recSent:'Patient envoyé à la file du médecin',recAlreadyWaiting:'Ce patient est déjà en attente dans la file.',
+recToday:'Patients aujourd\'hui',recInQueue:'Dans la file',recSeenToday:'Vus aujourd\'hui',recSentToday:'Envoyés aujourd\'hui',recQueueEmpty:'La file est vide.',
+recPatient:'Patient',recTime:'Heure',recStatus:'Statut',recNote:'Note (facultatif)',recNotePh:'ex. fièvre, suivi, urgent',
+waiting:'En attente',accepted:'Accepté',declined:'Refusé',done:'Terminé',accept:'Accepter',decline:'Refuser',markDone:'Marquer terminé',callIn:'Appeler',
+queueAlert:'patient(s) en attente dans votre file',viewQueue:'Voir la file',
+doctorQueue:'File des patients',doctorQueueSub:'Patients envoyés par la réception, en attente de votre validation.',
+noRequests:'Aucune demande entrante.',acceptReq:'Accepter le patient',declineReq:'Refuser',reqAccepted:'Patient accepté — il peut être reçu maintenant.',reqDeclined:'Demande refusée.',
+reqAcceptedNote:'Accepté par vous — patient dans votre file.',reqDeclinedNote:'Refusé par vous.',
+queue:'File',requestFrom:'De la réception à',requestAccepted:'Accepté à',requestDeclined:'Refusé',
+sendNote:'Note au médecin',sendNotePh:'Message facultatif pour le médecin…',sendSuccess:'Demande envoyée au médecin. Le patient attendra l\'acceptation.',
+myQueueStatus:'Statut de ma file',waitingForDoctor:'En attente de l\'acceptation du médecin…',youAreAccepted:'Le médecin vous a accepté. Veuillez vous présenter.',youAreDeclined:'Votre demande a été refusée. Veuillez voir la réception.',noActiveRequest:'Vous n\'avez aucune demande active.',
+histTitle:'Historique — par jour',histSub:'Parcourez l\'activité par date. Cliquez sur un jour pour développer et voir les détails.',
+all:'Tout',prescriptionsFilter:'Ordonnances',visitsFilter:'Consultations',dispensedFilter:'Délivrées',
+today:'Aujourd\'hui',yesterday:'Hier',thisWeek:'Cette semaine',thisMonth:'Ce mois',custom:'Personnalisé',
+from:'Du',to:'Au',clear:'Effacer',showing:'Affichage',actions:'actions',
+searchHist:'Rechercher par patient, N° d\'ordonnance, diagnostic…',expand:'Détails',collapse:'Masquer',
+noHist:'Aucune activité pour cette période.',noHistSearch:'Aucune activité ne correspond à votre recherche.',
+details:'Détails',patient:'Patient',doctor:'Médecin',diagnosis:'Diagnostic',medications:'Médicaments',dispensedOn:'Délivrée le',by:'par',
+issued:'Émise',consultation:'Consultation',type:'Type',status:'Statut',notes:'Notes',
+backToAll:'Tous les jours',myHealthFile:'Mon dossier médical',
+loginTitle:'Connexion',loginChooseRole:'Choisissez votre rôle',loginNameDoctor:'Nom complet (sans "Dr.")',loginNamePatient:'Identifiant médical',loginNamePharmacy:'Nom complet du pharmacien',loginNameAdmin:'Nom complet',
+loginPass:'Mot de passe',loginCode:'Code d\'accès (5 chiffres)',loginSubmit:'Se connecter',loginBack:'Retour aux rôles',loginDemo:'Démo',loginNoDr:'Saisissez votre nom exactement comme enregistré — sans le préfixe "Dr.".',
+enterReception:'Entrer à la réception',receptionNoLogin:'Aucune connexion requise — allez directement à l\'accueil.',welcome:'Bienvenue'}
+};
+const LANGS={en:'English',ar:'العربية',fr:'Français'};
+const LANG_FLAGS={en:'EN',ar:'ع',fr:'FR'};
+const S={route:'home',w:'all',role:null,user:null,view:'dash',pid:null,q:'',f:'all',lq:'',lang:'en',menu:false,
+  hFrom:'',hTo:'',hFilter:'all',hSearch:'',hOpen:{}};
+const t=k=>L[S.lang][k]??L.en[k]??k;
+function setLang(l){S.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';render()}
+
+/* ---------- UI primitives ---------- */
+const badge=s=>`<span class="badge ${s}">${t(s)}</span>`;
+const empty=m=>`<div class="empty">${ic('search',32)}<p>${esc(m||t('empty'))}</p></div>`;
+const stat=(l,v,i)=>`<div class="card stat"><div class="ico">${ic(i,22)}</div><div><b>${v}</b><small>${l}</small></div></div>`;
+const chips=(a,c)=>a.length?a.map(x=>`<span class="chip ${c}">${esc(x)}</span>`).join(''):'<span class="muted">None recorded</span>';
+const kv=r=>`<dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+const modal=(h,w)=>{$('#modal').innerHTML=`<div class="ov" onclick="if(event.target===this)closeModal()"><div class="mb ${w||''}">${h}</div></div>`};
+const closeModal=()=>{$('#modal').innerHTML=''};
+function toast(m,e){const el=$('#toast');el.textContent=m;el.className=(e?'err ':'')+'show';clearTimeout(toast.h);toast.h=setTimeout(()=>el.className='',3000)}
+const go=v=>{S.view=v;S.q='';S.f='all';S.menu=false;render();scrollTo(0,0)};
+function quickOpen(v){v=v.trim();const p=v&&findP(v);if(p)return openP(p.id);S.q=v;S.view='patients';render();
+ if(v&&!DB.patients.some(x=>(x.name+x.id).toLowerCase().includes(v.toLowerCase())))toast('No patient found for "'+v+'"','e')}
+const openP=id=>{S.pid=id;S.view='patient';render();scrollTo(0,0)};
+
+/* Generic validated form */
+function form(title,fields,v,onSave){
+ modal(`<h3>${title}</h3><form id="f" class="fg" onsubmit="return false" style="margin-top:14px">${fields.map(f=>`<label class="${f.w?'full':''}">${f.l}${f.r?' *':''}${f.o?`<select name="${f.k}">${f.o.map(o=>`<option ${v[f.k]==o?'selected':''}>${o}</option>`).join('')}</select>`:f.ta?`<textarea name="${f.k}" rows="2">${esc(v[f.k])}</textarea>`:`<input name="${f.k}" type="${f.t||'text'}" value="${esc(v[f.k])}" ${f.x||''}>`}<em></em></label>`).join('')}</form><div class="acts"><button class="btn ghost" onclick="closeModal()">${t('cancel')}</button><button class="btn" id="sv">${t('save')}</button></div>`);
+ $('#sv').onclick=()=>{const d=Object.fromEntries(new FormData($('#f')));let ok=true;
+  fields.forEach(f=>{const val=(d[f.k]||'').trim();let m='';
+   if(f.r&&!val)m='This field is required';else if(val&&f.re&&!f.re.test(val.replace(/\s/g,'')))m=f.msg;
+   $(`[name="${f.k}"]`).parentNode.querySelector('em').textContent=m;if(m)ok=false;d[f.k]=val});
+  if(ok)onSave(d);else toast('Please fix the highlighted fields','e')};
+}
+const WF={k:'wilaya',l:'Wilaya',o:WILAYAS},FPW={k:'password',l:'Password (min. 6 characters)',r:1,re:/^.{6,}$/,msg:'Use at least 6 characters'},FST={k:'status',l:'Account status',o:['Active','Suspended']},
+FN={k:'name',l:'Full name',r:1},
+FP={k:'phone',l:'Phone',r:1,re:/^0[5-7]\d{8}$/,msg:'Valid Algerian mobile required, e.g. 0550123456'},
+FE={k:'email',l:'Email',r:1,t:'email',re:/^\S+@\S+\.\S+$/,msg:'Enter a valid email address'};
+
+/* ---------- Patients ---------- */
+const PF=[FN,{k:'dob',l:'Date of birth',t:'date',r:1,x:`max="${today()}"`},{k:'gender',l:'Gender',o:['Male','Female']},FP,FE,{k:'wilaya',l:'Wilaya',o:WILAYAS},
+{k:'address',l:'Address',r:1,w:1},{k:'blood',l:'Blood group',o:BLOODS},{k:'height',l:'Height (cm)',t:'number',r:1,re:/^\d{2,3}$/,msg:'Enter height in cm'},
+{k:'weight',l:'Weight (kg)',t:'number',r:1,re:/^\d{2,3}$/,msg:'Enter weight in kg'},{k:'emName',l:'Emergency contact name',r:1},{k:'emRel',l:'Relation',r:1},
+{...FP,k:'emPhone',l:'Emergency phone',w:1},{k:'allergies',l:'Allergies (separate with ;)',ta:1,w:1},{k:'chronic',l:'Chronic diseases (;)',ta:1,w:1},
+{k:'history',l:'Medical history (;)',ta:1,w:1},{k:'meds',l:'Current medications (;)',ta:1,w:1}];
+const genCode=()=>String(Math.floor(10000+Math.random()*90000));
+function regenCode(id){const p=pt(id);p.code=genCode();log(`Admin generated a new access code for ${p.name}`);toast('New access code: '+p.code);render()}
+const genId=()=>{let id;do{id='SID-'+new Date().getFullYear()+'-'+Math.floor(10000+Math.random()*90000)}while(pt(id));return id};
+function editP(id){
+ const p=id?pt(id):{gender:'Male',blood:'A+',wilaya:'Alger'},v={...p};
+ ['allergies','chronic','history','meds'].forEach(k=>v[k]=(p[k]||[]).join('; '));
+ form(id?'Edit patient':'Register new patient',PF,v,d=>{
+  const a=s=>s.split(';').map(x=>x.trim()).filter(Boolean);
+  const o={...d,height:+d.height,weight:+d.weight,allergies:a(d.allergies),chronic:a(d.chronic),history:a(d.history),meds:a(d.meds)};
+  if(id){Object.assign(p,o);log(`Admin updated patient ${p.name}`);toast('Patient updated')}
+  else{o.id=genId();o.code=genCode();o.registered=today();DB.patients.unshift(o);S.pid=o.id;S.view='patient';log(`Admin registered patient ${o.name}`);toast('Registered — Medical ID: '+o.id+' · Access code: '+o.code)}
+  closeModal();render()});
+}
+const HF=[{k:'blood',l:'Blood group',o:BLOODS},{k:'height',l:'Height (cm)',t:'number',r:1,re:/^\d{2,3}$/,msg:'Enter height in cm'},{k:'weight',l:'Weight (kg)',t:'number',r:1,re:/^\d{2,3}$/,msg:'Enter weight in kg'},
+{k:'allergies',l:'Allergies (separate with ;)',ta:1,w:1},{k:'chronic',l:'Chronic diseases (;)',ta:1,w:1},{k:'history',l:'Medical history (;)',ta:1,w:1},{k:'meds',l:'Current medications (;)',ta:1,w:1}];
+function editHealth(id){const p=pt(id),v={...p};['allergies','chronic','history','meds'].forEach(k=>v[k]=p[k].join('; '));
+ form('Edit health details — '+esc(p.name),HF,v,d=>{const a=s=>s.split(';').map(x=>x.trim()).filter(Boolean);
+  Object.assign(p,{blood:d.blood,height:+d.height,weight:+d.weight,allergies:a(d.allergies),chronic:a(d.chronic),history:a(d.history),meds:a(d.meds)});
+  DB.visits.unshift({pid:id,date:today(),time:hhmm(),did:S.user.id,reason:'Health record updated',dx:'',notes:'Health details edited by '+S.user.name});
+  log(`${S.user.name} updated health details of ${p.name}`);closeModal();toast('Health details updated');render()})}
+function addVisit(id){form('New consultation',[{k:'reason',l:'Reason for visit',r:1,w:1},{k:'dx',l:'Diagnosis',r:1,w:1},{k:'notes',l:'Notes',ta:1,w:1}],{},d=>{
+ DB.visits.unshift({pid:id,date:today(),time:hhmm(),did:S.user.id,...d});log(`${S.user.name} added a consultation for ${pt(id).name}`);closeModal();toast('Consultation saved');render()})}
+function timeline(p){
+ const e=[...DB.visits.filter(v=>v.pid===p.id).map(v=>({d:v.date,tm:v.time||'',k:'v',h:`<b>${esc(v.reason)}</b><p>${v.dx?`<b>Diagnosis:</b> ${esc(v.dx)}. `:''}${esc(v.notes||'')}</p><small>${esc(dr(v.did)?.name||'')}</small>`})),
+ ...DB.prescriptions.filter(r=>r.pid===p.id).map(r=>({d:r.date,tm:r.time||'',k:'rx',h:`<b>Prescription ${r.id}</b> ${badge(r.status)}<p>${esc(r.items.map(i=>i.name+' '+i.dose).join(', '))}</p><small>${esc(dr(r.did).name)}</small>`}))].sort((a,b)=>b.d.localeCompare(a.d));
+ return e.length?`<ul class="tl">${e.map(x=>`<li class="${x.k}"><time>${x.d}${x.tm?' · '+x.tm:''}</time><div>${x.h}</div></li>`).join('')}</ul>`:empty('No history yet')}
+function pRows(){
+ const q=S.q.trim().toLowerCase(),l=DB.patients.filter(p=>inW(p.wilaya)&&(!q||p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)));
+ return l.length?`<div class="tw"><table><thead><tr><th>Medical ID</th><th>Name</th><th>Age / Gender</th><th>Wilaya</th><th>Blood</th><th>Registered</th><th></th></tr></thead><tbody>${l.map(p=>`<tr><td><b>${p.id}</b></td><td>${esc(p.name)}<small>${p.phone}</small></td><td>${age(p.dob)} · ${p.gender}</td><td>${esc(p.wilaya)}</td><td><span class="chip bad">${p.blood}</span></td><td>${p.registered}</td><td style="white-space:nowrap"><button class="btn ghost sm" onclick="openP('${p.id}')">${t('view')}</button> ${S.role==='admin'?`<button class="btn ghost sm" onclick="editP('${p.id}')">${t('edit')}</button>`:`<button class="btn sm" onclick="newRx('${p.id}')">Rx</button>`}</td></tr>`).join('')}</tbody></table></div>`:empty();
+}
+
+/* ---------- Prescriptions ---------- */
+const rxTable=l=>l.length?`<div class="tw"><table><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Issued</th><th>Valid until</th><th>Meds</th><th>Status</th><th></th></tr></thead><tbody>${l.map(r=>`<tr><td><b>${r.id}</b></td><td>${esc(pt(r.pid).name)}<small>${r.pid}</small></td><td>${esc(dr(r.did).name)}</td><td>${r.date}${r.time?`<small>${r.time}</small>`:''}</td><td>${until(r)}</td><td>${r.items.length}</td><td>${badge(r.status)}</td><td><button class="btn ghost sm" onclick="showRx('${r.id}')">${t('view')}</button></td></tr>`).join('')}</tbody></table></div>`:empty();
+function rxRows(){const q=S.q.toLowerCase();
+ return rxTable(DB.prescriptions.filter(r=>(S.role!=='doctor'||r.did===S.user.id)&&inW(pt(r.pid).wilaya)&&(S.f==='all'||r.status===S.f)&&(!q||(r.id+pt(r.pid).name+r.pid+dr(r.did).name).toLowerCase().includes(q))).sort(byDate))}
+function rxCard(r){const p=pt(r.pid),d=dr(r.did);
+ const foot=r.status==='Pending'?(S.role==='pharmacy'?`<button class="btn" onclick="dispense('${r.id}')">${ic('pill',16)} ${t('dispense')}</button>`:'<small>Awaiting dispensing at a pharmacy</small>')
+ :r.status==='Dispensed'?`<small class="okt">✔ Dispensed on ${r.disp} by ${esc(phm(r.phId)?.name||'—')}. Cannot be dispensed again.</small>`:'<small class="badt">This prescription has expired and cannot be dispensed.</small>';
+ return `<div class="card rxc"><div class="rxh"><div><h3 style="margin:0">${r.id} ${badge(r.status)}</h3><small>Issued ${r.date}${r.time?' '+r.time:''} · Valid until ${until(r)} · ${esc(p.name)} (${p.id})</small>${r.dx?`<br><small>Diagnosis: ${esc(r.dx)}</small>`:''}</div><div class="rxd"><b>${esc(d.name)}</b><small>${esc(d.specialty)} · ${d.phone}</small></div></div><div class="tw"><table><thead><tr><th>Medication</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Instructions</th></tr></thead><tbody>${r.items.map(i=>`<tr><td><b>${esc(i.name)}</b></td><td>${esc(i.dose)}</td><td>${esc(i.freq)}</td><td>${esc(i.duration)}</td><td>${esc(i.notes||'—')}</td></tr>`).join('')}</tbody></table></div><div class="rxf">${foot}</div></div>`}
+function ordonnance(r){const p=pt(r.pid),d=dr(r.did);
+ return `<div class="ord"><div class="oh"><div><b style="font-size:17px">${esc(d.name)}</b><br><small>${esc(d.specialty)} · ${d.phone} · ${esc(d.email)}</small></div><div class="ol">${ic('plus',24)} Sihati-dz</div></div><div class="om"><span>Rx N° <b>${r.id}</b></span><span>Issued: <b>${r.date}${r.time?' '+r.time:''}</b></span><span>Valid until: <b>${until(r)}</b></span><span>${badge(r.status)}</span></div><p><b>Patient:</b> ${esc(p.name)} · ${p.id} · ${age(p.dob)} yrs · ${p.gender} · Blood ${p.blood}</p>${p.allergies.length?`<p class="badt"><b>Allergies:</b> ${esc(p.allergies.join(', '))}</p>`:''}${r.dx?`<p><b>Diagnosis:</b> ${esc(r.dx)}</p>`:''}<ol class="omd">${r.items.map(i=>`<li><b>${esc(i.name)} — ${esc(i.dose)}</b><br>${esc(i.freq)} · for ${esc(i.duration)}${i.notes?`<br><i class="muted">${esc(i.notes)}</i>`:''}</li>`).join('')}</ol>${r.note?`<p><b>Note to pharmacist:</b> ${esc(r.note)}</p>`:''}<div class="osg"><small>${r.status==='Dispensed'?'✔ Dispensed '+r.disp+' by '+esc(phm(r.phId)?.name||''):'Digitally issued via Sihati-dz (demo document)'}</small><div style="text-align:end"><small>Doctor's signature</small><br><b>${esc(d.name)}</b></div></div></div>`}
+const showRx=id=>{const r=DB.prescriptions.find(x=>x.id===id);modal(ordonnance(r)+`<div class="acts"><button class="btn ghost" onclick="closeModal()">Close</button><button class="btn ghost" onclick="window.print()">Print</button>${S.role==='pharmacy'&&r.status==='Pending'?`<button class="btn" onclick="dispense('${id}')">${t('dispense')}</button>`:''}</div>`,'wide')};
+function dispense(id){const r=DB.prescriptions.find(x=>x.id===id);
+ if(r.status!=='Pending')return toast('This prescription was already '+r.status.toLowerCase(),'e');
+ modal(`<h3>${t('dispense')}</h3><p style="margin:10px 0">Confirm that <b>${r.id}</b> for <b>${esc(pt(r.pid).name)}</b> has been handed to the patient. This cannot be undone.</p><div class="acts"><button class="btn ghost" onclick="closeModal()">${t('cancel')}</button><button class="btn" onclick="doDisp('${id}')">${t('dispense')}</button></div>`)}
+function doDisp(id){const r=DB.prescriptions.find(x=>x.id===id);closeModal();
+ if(r.status!=='Pending')return toast('Already dispensed','e');
+ Object.assign(r,{status:'Dispensed',phId:S.user.id,disp:stamp()});log(`${S.user.name} dispensed ${r.id}`);toast(r.id+' marked as dispensed');render()}
+const nextRx=()=>Math.max(...DB.prescriptions.map(r=>+r.id.slice(3)))+1;
+
+/* ---------- Enhanced New Prescription with medication catalog ---------- */
+function newRx(pid){
+ const allMeds = (typeof MEDS!=='undefined'&&MEDS.length)?MEDS:[];
+ const catHtml = allMeds.map((m,i)=>`<div class="cat-item" onclick="selectCatMed('${esc(m[0])}')" data-name="${esc(m[0].toLowerCase())}" data-class="${esc((m[5]||'').toLowerCase())}"><b>${esc(m[0])}</b><small>${esc(m[1]||'')} · ${esc(m[5]||'General')}</small></div>`).join('');
+ modal(`<div class="rf"><div class="rxhead"><div><h3 style="margin:0">${t('newRx')}</h3><small>Rx N° RX-${nextRx()} · ${stamp()}</small></div><div style="text-align:end"><b>${esc(S.user.name)}</b><br><small>${esc(S.user.specialty||'')}</small></div></div>
+ <label>Patient — Medical ID or full name *<input id="rp" list="pl" value="${pid||''}" placeholder="SID-…" oninput="rpInfo()" autocomplete="off"><datalist id="pl">${DB.patients.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</datalist><em id="rpe"></em></label><div id="pinfo" class="pc"></div>
+ <label>Diagnosis / reason for prescription *<input id="rdx" placeholder="e.g. Hypertension, controlled" autocomplete="off"><em id="rde"></em></label>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><h4 style="margin:0">${t('medCatalog')}</h4><small class="muted">${t('selectMed')}</small></div>
+ <div class="cat-search"><input id="catq" class="search" placeholder="${t('drugSearch')}" oninput="filterCat()"><button class="btn ghost sm" onclick="$('#catq').value='';filterCat()">✕</button></div>
+ <div class="catalog" id="catalog">${catHtml}</div>
+ <div id="meds" style="margin-top:12px"></div><button class="btn ghost sm" onclick="addMed()">${ic('plus',14)} Add medication</button>
+ <div class="fg" style="margin-top:14px"><label>Valid for<select id="rvd" onchange="rvu()">${[7,14,30,60,90].map(n=>`<option value="${n}" ${n===30?'selected':''}>${n} days</option>`).join('')}</select><small id="rvt"></small></label><label>Note to pharmacist (optional)<textarea id="rnote" rows="2"></textarea></label></div>
+ <div class="acts"><button class="btn ghost" onclick="closeModal()">${t('cancel')}</button><button class="btn" onclick="saveRx()">Issue prescription</button></div></div>`,'wide');
+ addMed();rpInfo();rvu();
+ window._meds=allMeds;
+}
+function filterCat(){const q=($('#catq')?.value||'').toLowerCase();document.querySelectorAll('.cat-item').forEach(el=>{el.style.display=(!q||el.dataset.name.includes(q)||el.dataset.class.includes(q))?'':'none'})}
+function selectCatMed(name){
+ const m=(window._meds||[]).find(x=>x[0].toLowerCase()===name.toLowerCase());
+ const rows=document.querySelectorAll('.mrow');
+ let target=null;
+ rows.forEach(r=>{const inp=r.querySelector('[data-f=name]');if(!inp.value.trim())target=r});
+ if(!target){addMed();target=[...document.querySelectorAll('.mrow')].pop()}
+ const inp=target.querySelector('[data-f=name]');inp.value=name;
+ if(m){['dose','freq','duration','notes'].forEach((k,j)=>{const i=target.querySelector(`[data-f=${k}]`);if(!i.value)i.value=m[j+2]})}
+ chkAll();
+}
+const rvu=()=>{$('#rvt').textContent='Valid until '+addDays(today(),+$('#rvd').value)};
+function rpInfo(){const p=findP($('#rp')?.value||'');
+ $('#pinfo').innerHTML=p?`<span class="av">${initials(p.name)}</span><div><b>${esc(p.name)}</b><small style="display:block">${p.id} · ${age(p.dob)} yrs · ${p.gender} · Blood ${p.blood} · ${p.weight} kg</small></div><div class="grow"></div>${p.allergies.length?`<span class="chip bad">⚠ ${t('allergies')}: ${esc(p.allergies.join(', '))}</span>`:`<span class="chip">${t('noAllergy')}</span>`}`:'';chkAll()}
+const allergyHit=(p,n)=>p.allergies.find(a=>{a=a.toLowerCase();n=n.toLowerCase();return n&&(n.includes(a)||a.includes(n)||(a==='penicillin'&&/amoxicillin|ampicillin/.test(n)))});
+function chkAll(){const p=findP($('#rp')?.value||'');document.querySelectorAll('.mrow').forEach(r=>{const h=p&&allergyHit(p,r.querySelector('[data-f=name]').value.trim());r.querySelector('.aw').textContent=h?`⚠ ${p.name} is allergic to ${h} — this medication cannot be prescribed`:''})}
+function fillMed(el){const m=(window._meds||[]).find(x=>x[0].toLowerCase()===el.value.trim().toLowerCase()),r=el.closest('.mrow');
+ if(m){el.value=m[0];['dose','freq','duration','notes'].forEach((k,j)=>{const i=r.querySelector(`[data-f=${k}]`);if(!i.value)i.value=m[j+2]})}chkAll()}
+const renum=()=>document.querySelectorAll('.mrow .mn').forEach((n,i)=>n.textContent=i+1);
+function addMed(){$('#meds').insertAdjacentHTML('beforeend',`<div class="mrow"><span class="mn"></span><div class="mg"><label class="mw">Medication<input data-f="name" list="medlist" placeholder="Pick from the catalog or type" onchange="fillMed(this)" oninput="chkAll()" autocomplete="off"></label><label>Dosage<input data-f="dose" placeholder="500 mg"></label><label>Frequency<input data-f="freq" list="freqlist" placeholder="Twice daily"></label><label>Duration<input data-f="duration" list="durlist" placeholder="7 days"></label><label class="m3">Instructions<input data-f="notes" placeholder="Take with meals"></label><em class="aw"></em></div><button class="ib" title="Remove" onclick="this.parentNode.remove();renum()">✕</button></div>`);renum()}
+function saveRx(){
+ const p=findP($('#rp').value||''),dx=$('#rdx').value.trim();
+ $('#rpe').textContent=p?'':'Select an existing patient (Medical ID or full name)';$('#rde').textContent=dx?'':'Diagnosis is required';if(!p||!dx)return;
+ const rows=[...document.querySelectorAll('.mrow')].map(r=>{const g=k=>r.querySelector(`[data-f=${k}]`).value.trim();return{name:g('name'),dose:g('dose'),freq:g('freq'),duration:g('duration'),notes:g('notes')}}).filter(i=>Object.values(i).some(Boolean));
+ if(!rows.length)return toast('Add at least one medication','e');
+ if(rows.some(i=>!(i.name&&i.dose&&i.freq&&i.duration)))return toast('Each medication needs a name, dosage, frequency and duration','e');
+ const bad=rows.find(i=>allergyHit(p,i.name));if(bad)return toast(`Allergy conflict: ${p.name} is allergic to ${allergyHit(p,bad.name)} (${bad.name})`,'e');
+ const n=nextRx(),date=today(),r={id:'RX-'+n,pid:p.id,did:S.user.id,date,time:hhmm(),until:addDays(date,+$('#rvd').value),dx,note:$('#rnote').value.trim(),status:'Pending',phId:null,disp:null,items:rows};
+ DB.prescriptions.unshift(r);log(`${S.user.name} issued ${r.id} for ${p.name}`);toast(`Prescription ${r.id} issued for ${p.name}`);render();showRx(r.id)}
+
+/* ---------- Doctors & pharmacies (admin) ---------- */
+const ENT={doctors:{p:'D',cols:[['name','Name'],['specialty','Specialty'],['phone','Phone'],['email','Email'],['wilaya','Wilaya'],['created','Created'],['status','Status']],f:[{...FN,l:'Full name (Dr. …)'},{k:'specialty',l:'Specialty',r:1},FP,FE,WF,FPW,FST]},
+pharmacies:{p:'PH',cols:[['name','Pharmacy'],['pharmacist','Pharmacist'],['address','Address'],['phone','Phone'],['wilaya','Wilaya'],['created','Created'],['status','Status']],f:[{k:'name',l:'Pharmacy name',r:1},{k:'pharmacist',l:'Pharmacist name',r:1},{k:'address',l:'Address',r:1,w:1},FP,WF,FPW,FST]}};
+function entView(k){const E=ENT[k];
+ return `<div class="tb">${wSel()}<div class="grow"></div><button class="btn" onclick="editE('${k}')">${ic('plus',16)} Add</button></div><div class="card"><div class="tw"><table><thead><tr><th>ID</th>${E.cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${DB[k].filter(x=>inW(x.wilaya)).map(x=>`<tr><td><b>${x.id}</b></td>${E.cols.map(c=>`<td>${esc(x[c[0]]??(c[0]==='status'?'Active':''))}</td>`).join('')}<td style="white-space:nowrap"><button class="btn ghost sm" onclick="histE('${k}','${x.id}')">History</button> <button class="btn ghost sm" onclick="editE('${k}','${x.id}')">${t('edit')}</button></td></tr>`).join('')}</tbody></table></div></div>`}
+function editE(k,id){const E=ENT[k],x=id?DB[k].find(e=>e.id===id):{wilaya:'Alger'};
+ form((id?'Edit ':'Add ')+(k==='doctors'?'doctor':'pharmacy')+' account',E.f,x,d=>{
+  const nk=k==='doctors'?'name':'pharmacist';if(DB[k].some(e=>e.id!==id&&e[nk].toLowerCase()===d[nk].toLowerCase()))return toast('An account with this full name already exists','e');
+  if(id)Object.assign(x,d);else{let n=DB[k].length+1,nid;do{nid=E.p+String(n++).padStart(2,'0')}while(DB[k].some(e=>e.id===nid));DB[k].push({id:nid,created:today(),...d})}
+  log(`Admin ${id?'updated':'added'} ${d.name}`);closeModal();toast('Saved');render()})}
+
+/* ---------- Reception helpers ---------- */
+function sendToDoctor(pid,drId,note){
+ const existing=DB.receptionQueue.find(r=>r.pid===pid&&r.status==='waiting');
+ if(existing)return toast(t('recAlreadyWaiting'),'e');
+ const req={id:nextReqId(),pid,drId:drId||null,time:hhmm(),date:today(),status:'waiting',note:note||'',acceptedAt:null,declinedAt:null};
+ DB.receptionQueue.unshift(req);
+ log(`Reception sent patient ${pt(pid)?.name||pid} to doctor queue`);
+ toast(t('recSent'));
+ render();
+}
+function acceptRequest(id){
+ const req=DB.receptionQueue.find(r=>r.id===id);if(!req||req.status!=='waiting')return;
+ req.status='accepted';req.acceptedAt=stamp();req.drId=S.user.id;
+ log(`Dr. ${S.user.name} accepted patient ${pt(req.pid)?.name||req.pid}`);
+ toast(t('reqAccepted'));render();
+}
+function declineRequest(id){
+ const req=DB.receptionQueue.find(r=>r.id===id);if(!req||req.status!=='waiting')return;
+ req.status='declined';req.declinedAt=stamp();
+ log(`Dr. ${S.user.name} declined patient ${pt(req.pid)?.name||req.pid}`);
+ toast(t('reqDeclined'));render();
+}
+function markDone(id){
+ const req=DB.receptionQueue.find(r=>r.id===id);if(!req)return;
+ req.status='done';render();
+}
+
+/* ---------- Views ---------- */
+const lookupBox=()=>`<div class="tb"><input id="lq" class="search" placeholder="Medical ID, e.g. SID-2025-10482" value="${esc(S.lq)}" onkeydown="if(event.key==='Enter')doLookup()"><button class="btn" onclick="doLookup()">${ic('search',16)} Search</button></div>`;
+const doLookup=()=>{S.lq=$('#lq').value.trim();S.view='lookup';render()};
+function lookupRes(){
+ if(!S.lq)return `<div class="card">${empty('Enter a patient Medical ID to see their prescriptions')}</div>`;
+ const p=pt(S.lq.toUpperCase());if(!p)return `<div class="card">${empty('No patient found with Medical ID "'+S.lq+'". Check the ID and try again.')}</div>`;
+ const rx=DB.prescriptions.filter(r=>r.pid===p.id).sort(byDate);
+ return `<div class="card patbar"><span class="av">${initials(p.name)}</span><div><h3 style="margin:0">${esc(p.name)}</h3><small>${p.id} · ${age(p.dob)} yrs · ${p.gender} · Blood ${p.blood}</small></div><div class="grow"></div>${p.allergies.length?`<span class="chip bad">⚠ Allergies: ${esc(p.allergies.join(', '))}</span>`:''}</div>${rx.length?rx.map(rxCard).join(''):`<div class="card">${empty('No prescriptions for this patient')}</div>`}`}
+
+/* ---------- History with date grouping ---------- */
+function buildHistoryItems(k,id){
+ const doc=k==='doctors',items=[];
+ const Rx=DB.prescriptions.filter(r=>doc?r.did===id:r.phId===id);
+ if(doc){
+  Rx.forEach(r=>items.push({kind:'prescription',date:r.date,time:r.time||'',detail:r}));
+  DB.visits.filter(v=>v.did===id&&pt(v.pid)).forEach(v=>items.push({kind:'consultation',date:v.date,time:v.time||'',detail:v}));
+ } else {
+  Rx.forEach(r=>{const [d,tm='']=(r.disp||'').split(' ');if(d)items.push({kind:'dispensed',date:d,time:tm,detail:r})});
+ }
+ return items;
+}
+function histHtml(k,id){
+ const doc=k==='doctors';
+ const all=buildHistoryItems(k,id);
+ const todayStr=today(),yest=addDays(todayStr,-1);
+ let list=all.slice();
+ if(S.hFrom)list=list.filter(x=>x.date>=S.hFrom);
+ if(S.hTo)list=list.filter(x=>x.date<=S.hTo);
+ if(S.hFilter==='prescriptions')list=list.filter(x=>x.kind==='prescription'||x.kind==='dispensed');
+ else if(S.hFilter==='visits')list=list.filter(x=>x.kind==='consultation');
+ else if(S.hFilter==='dispensed')list=list.filter(x=>x.kind==='dispensed');
+ if(S.hSearch){
+  const q=S.hSearch.toLowerCase();
+  list=list.filter(x=>{
+   const r=x.detail;
+   if(x.kind==='consultation')return (r.reason+''+(r.dx||'')+(r.notes||'')).toLowerCase().includes(q)||((pt(r.pid)?.name||'')+''+(pt(r.pid)?.id||'')).toLowerCase().includes(q);
+   const p=pt(r.pid)||{};
+   return (r.id+' '+(p.name||'')+' '+(p.id||'')+' '+(r.dx||'')).toLowerCase().includes(q);
+  });
+ }
+ const groups={};
+ list.forEach(x=>{(groups[x.date]=groups[x.date]||[]).push(x)});
+ const dates=Object.keys(groups).sort((a,b)=>b.localeCompare(a));
+ const counts={prescription:0,consultation:0,dispensed:0};
+ list.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);
+ const activePreset=(()=>{
+  if(!S.hFrom&&!S.hTo)return '';
+  const [f,t]=[S.hFrom,S.hTo];
+  if(f===todayStr&&t===todayStr)return 'today';
+  if(f===yest&&t===yest)return 'yesterday';
+  if(f===addDays(todayStr,-6)&&t===todayStr)return 'week';
+  if(f===addDays(todayStr,-29)&&t===todayStr)return 'month';
+  return 'custom';
+ })();
+ const fBtn=(v,label)=>`<button class="btn ${S.hFilter===v?'':'ghost'}" onclick="setHistFilter('${v}')">${label}</button>`;
+ const summary=`<div class="stats">${stat(t('actions'),list.length,'pulse')}${stat(t('prescriptionsFilter'),counts.prescription,'doc')}${stat(t('visitsFilter'),counts.consultation,'clock')}${stat(t('dispensedFilter'),counts.dispensed,'pill')}</div>`;
+ const toolbar=`<div class="hist-toolbar">
+   <input class="search" placeholder="${t('searchHist')}" value="${esc(S.hSearch)}" oninput="S.hSearch=this.value;render()" onkeydown="if(event.key==='Enter')event.preventDefault()">
+   <div class="date-range">
+    <label>${t('from')}</label><input type="date" value="${S.hFrom}" onchange="S.hFrom=this.value;render()">
+    <label>${t('to')}</label><input type="date" value="${S.hTo}" onchange="S.hTo=this.value;render()">
+    ${S.hFrom||S.hTo?`<button class="btn ghost sm" onclick="S.hFrom='';S.hTo='';render()">${t('clear')}</button>`:''}
+   </div>
+  </div>
+  <div class="quick" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+   ${['all','prescriptions','visits','dispensed'].map(v=>fBtn(v,v==='all'?t('all'):v==='prescriptions'?t('prescriptionsFilter'):v==='visits'?t('visitsFilter'):t('dispensedFilter'))).join('')}
+   <span style="flex:1"></span>
+   ${['today','yesterday','week','month'].map(p=>`<button class="btn ${activePreset===p?'':'ghost'}" onclick="setHistPreset('${p}')">${t(p)}</button>`).join('')}
+  </div>`;
+ const dayHtml = dates.length?dates.map(d=>{
+  const items=groups[d].sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  const dObj=new Date(d+'T00:00:00');
+  const dw=dObj.toLocaleDateString(S.lang==='ar'?'ar-DZ':S.lang==='fr'?'fr-FR':'en-GB',{weekday:'short'});
+  const dd=String(dObj.getDate()).padStart(2,'0');
+  const mm=dObj.toLocaleDateString(S.lang==='ar'?'ar-DZ':S.lang==='fr'?'fr-FR':'en-GB',{month:'short'});
+  const isOpen=S.hOpen[d]!==false;
+  const pCount=items.filter(x=>x.kind==='prescription'||x.kind==='dispensed').length;
+  const vCount=items.filter(x=>x.kind==='consultation').length;
+  return `<div class="day-group">
+   <div class="day-head ${isOpen?'open':''}" onclick="toggleDay('${d}')">
+    <div class="dico"><span class="dw">${dw}</span>${dd}</div>
+    <div class="dinfo"><b>${d===todayStr?t('today'):d===yest?t('yesterday'):dd+' '+mm+' '+dObj.getFullYear()}</b><small>${d}</small></div>
+    <div class="dcount">
+     ${pCount?`<span class="chip">${pCount} ${doc?t('prescriptionsFilter'):t('dispensedFilter')}</span>`:''}
+     ${vCount?`<span class="chip">${vCount} ${t('visitsFilter')}</span>`:''}
+    </div>
+    <span class="toggle">${ic('chevron',20)}</span>
+   </div>
+   <div class="day-body ${isOpen?'open':''}">
+    ${items.map(x=>histItemHtml(x)).join('')}
+   </div>
+  </div>`;
+ }).join(''):`<div class="hist-empty">${ic('calendar',32)}<p>${S.hSearch||S.hFrom||S.hTo||S.hFilter!=='all'?t('noHistSearch'):t('noHist')}</p></div>`;
+ return summary+toolbar+dayHtml;
+}
+function histItemHtml(x){
+ const r=x.detail;
+ const p=pt(r.pid);
+ const k=x.kind;
+ const iconCls=k==='consultation'?'visit':k==='dispensed'?'rx':'rx';
+ const iconName=k==='consultation'?'clock':k==='dispensed'?'pill':'doc';
+ const expandId='hi-'+x.kind+'-'+x.date+'-'+Math.random().toString(36).slice(2,8);
+ let title='',sub='',meta='',extra='';
+ if(k==='consultation'){
+  title=esc(r.reason||'Consultation');
+  sub=`${t('patient')}: ${esc(p?.name||'')} ${p?`(${p.id})`:''}`;
+  meta=`${r.dx?`<span class="chip">${t('diagnosis')}: ${esc(r.dx)}</span>`:''}`;
+  extra=`<dl><dt>${t('patient')}</dt><dd>${esc(p?.name||'')} ${p?`· ${p.id} · ${age(p.dob)} yrs`:''}</dd><dt>${t('diagnosis')}</dt><dd>${esc(r.dx||'—')}</dd><dt>${t('notes')}</dt><dd>${esc(r.notes||'—')}</dd></dl>`;
+ } else if(k==='prescription'){
+  title=`${t('issued')} ${r.id} ${badge(r.status)}`;
+  sub=`${t('patient')}: ${esc(p?.name||'')} ${p?`(${p.id})`:''} · ${t('medications')}: ${r.items.length}`;
+  meta=`${r.dx?`<span class="chip">${t('diagnosis')}: ${esc(r.dx)}</span>`:''}`;
+  extra=`<dl><dt>${t('patient')}</dt><dd>${esc(p?.name||'')} ${p?`· ${p.id} · ${age(p.dob)} yrs · Blood ${p.blood}`:''}</dd><dt>${t('diagnosis')}</dt><dd>${esc(r.dx||'—')}</dd><dt>${t('medications')}</dt><dd>${r.items.map(i=>esc(i.name+' '+i.dose)+' — '+esc(i.freq)+' · '+esc(i.duration)).join('<br>')}</dd>${r.note?`<dt>${t('notes')}</dt><dd>${esc(r.note)}</dd>`:''}</dl>`;
+ } else {
+  title=`${t('dispensedFilter')} ${r.id}`;
+  sub=`${t('patient')}: ${esc(p?.name||'')} ${p?`(${p.id})`:''} · ${r.items.length} ${t('medications')}`;
+  meta=`${r.disp?`<span class="chip">${t('dispensedOn')}: ${esc(r.disp)}</span>`:''}`;
+  extra=`<dl><dt>${t('patient')}</dt><dd>${esc(p?.name||'')} ${p?`· ${p.id}`:''}</dd><dt>${t('doctor')}</dt><dd>${esc(dr(r.did)?.name||'—')}</dd><dt>${t('dispensedOn')}</dt><dd>${esc(r.disp||'—')} ${r.phId?`· ${t('by')} ${esc(phm(r.phId)?.name||'')}`:''}</dd><dt>${t('medications')}</dt><dd>${r.items.map(i=>esc(i.name+' '+i.dose)).join('<br>')}</dd></dl>`;
+ }
+ return `<div class="hist-item" id="${expandId}">
+  <div class="hi-ico ${iconCls}">${ic(iconName,18)}</div>
+  <div class="hi-main">
+   <b>${title}</b>
+   <div class="hi-sub">${sub}</div>
+   ${meta?`<div class="hi-meta">${meta}</div>`:''}
+   <div class="hi-expand">${extra}</div>
+  </div>
+  <div class="hi-side">
+   <span class="hi-time">${x.time||''}</span>
+   <div class="hi-actions">
+    <button class="btn ghost sm" onclick="document.getElementById('${expandId}').classList.toggle('open');event.stopPropagation()">${t('expand')}</button>
+    ${k!=='consultation'?`<button class="btn ghost sm" onclick="showRx('${r.id}')">${t('view')}</button>`:`<button class="btn ghost sm" onclick="openP('${r.pid}')">${t('patient')}</button>`}
+   </div>
+  </div>
+ </div>`;
+}
+function toggleDay(d){S.hOpen[d]=S.hOpen[d]===false?true:false;render()}
+function setHistPreset(p){
+ const [f,t]=p==='today'?[today(),today()]:p==='yesterday'?[addDays(today(),-1),addDays(today(),-1)]:p==='week'?[addDays(today(),-6),today()]:p==='month'?[addDays(today(),-29),today()]:['',''];
+ S.hFrom=f;S.hTo=t;S.hOpen={};render();
+}
+function setHistFilter(v){S.hFilter=v;S.hOpen={};render()}
+
+function histE(k,id){const x=DB[k].find(e=>e.id===id);modal(`<h3>${esc(x.name)} — History</h3><small>${x.id} · ${esc(x.wilaya||'')} · Account created ${x.created||'—'} · ${x.status||'Active'}</small><div style="margin-top:14px">${histHtml(k,id)}</div><div class="acts"><button class="btn ghost" onclick="closeModal()">Close</button></div>`,'wide')}
+const inW=w=>S.w==='all'||w===S.w;
+const wSel=()=>`<select onchange="S.w=this.value;render()"><option value="all">All wilayas</option>${WILAYAS.map(w=>`<option ${S.w===w?'selected':''}>${esc(w)}</option>`).join('')}</select>`;
+const tally=a=>{const m={};a.forEach(x=>m[x]=(m[x]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const bars=(e,n,cm)=>{e=e.slice(0,n);const mx=Math.max(1,...e.map(x=>x[1]));return e.length?`<div class="bars">${e.map(([k,v])=>`<div class="br"><span title="${esc(k)}">${esc(k)}</span><div class="bt"><i style="width:${v/mx*100}%;${cm&&cm[k]?'background:'+cm[k]:''}"></i></div><b>${v}</b></div>`).join('')}</div>`:empty('No data')};
+function dashAdmin(){
+ const P=DB.patients.filter(p=>inW(p.wilaya)),R=DB.prescriptions.filter(r=>inW(pt(r.pid).wilaya)),D=DB.doctors.filter(d=>inW(d.wilaya)),H=DB.pharmacies.filter(x=>inW(x.wilaya));
+ const c=x=>R.filter(r=>r.status===x).length,rate=R.length?Math.round(c('Dispensed')/R.length*100):0;
+ const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date(),mo=[];
+ for(let i=5;i>=0;i--){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-i,1)),k=d.toISOString().slice(0,7);mo.push([MN[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2),R.filter(r=>r.date.startsWith(k)).length])}
+ const mx=Math.max(1,...mo.map(m=>m[1])),bk=a=>a<18?0:a<35?1:a<50?2:a<65?3:4,ages=['0–17','18–34','35–49','50–64','65+'].map((g,i)=>[g,P.filter(p=>bk(age(p.dob))===i).length]);
+ const card=(h,b)=>`<div class="card"><h3>${h}</h3>${b}</div>`;
+ return `<div class="tb">${wSel()}<span class="muted" style="align-self:center">${S.w==='all'?'National view — all wilayas':'Wilaya: '+esc(S.w)}</span></div>
+ <div class="stats">${stat(t('patients'),P.length,'users')}${stat(t('doctors'),D.length,'user')}${stat(t('pharmacies'),H.length,'store')}${stat(t('prescriptions'),R.length,'doc')}${stat('Dispensing rate',rate+'%','pill')}${stat(t('Pending'),c('Pending'),'pulse')}</div>
+ <div class="grid2" style="margin-top:0">${card('Prescriptions per month',`<div class="cols">${mo.map(([m,v])=>`<div class="col"><b>${v}</b><div class="cb"><i style="height:${v/mx*100}%"></i></div><span>${m}</span></div>`).join('')}</div>`)}${card('Prescription status',bars(tally(R.map(r=>r.status)),3,{Pending:'#e69a1a',Dispensed:'#12a36b',Expired:'#d64545'}))}${card('Patients by wilaya (top 8)',bars(tally(P.map(p=>p.wilaya)),8))}${card('Most prescribed medications',bars(tally(R.flatMap(r=>r.items.map(i=>i.name))),7))}${card('Chronic diseases',bars(tally(P.flatMap(p=>p.chronic)),6))}${card('Patients by age group',bars(ages,5))}</div>
+ <div class="two mt"><div class="card"><h3>Recent prescriptions</h3>${rxTable(R.slice().sort(byDate).slice(0,6))}</div><div class="card"><h3>${t('activity')}</h3><ul class="act">${DB.activity.slice(0,8).map(a=>`<li><i></i><div>${esc(a.m)}<small>${esc(a.t)}</small></div></li>`).join('')}</ul></div></div>`}
+const cnt=s=>DB.prescriptions.filter(r=>r.status===s).length;
+
+/* ---------- Reception views ---------- */
+function receptionView(){
+ const todayStr=today();
+ const todayReqs=DB.receptionQueue.filter(r=>r.date===todayStr);
+ const waiting=DB.receptionQueue.filter(r=>r.status==='waiting');
+ const seenToday=todayReqs.filter(r=>r.status==='accepted'||r.status==='done').length;
+ const sentToday=todayReqs.length;
+ return `
+ <div class="reception-hero">
+  <h2>${t('recTitle')}</h2>
+  <p>${t('recSub')}</p>
+  <div class="reception-form">
+   <input id="rec-id" placeholder="${t('recPlaceholder')}" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();doReceptionSend()}">
+   <button class="btn" onclick="doReceptionSend()">${ic('send',18)} ${t('recSend')}</button>
+  </div>
+  <div id="rec-found" style="margin-top:14px"></div>
+ </div>
+ <div class="stats">
+  ${stat(t('recToday'),sentToday,'inbox')}
+  ${stat(t('recInQueue'),waiting.length,'clock')}
+  ${stat(t('recSeenToday'),seenToday,'check')}
+ </div>
+ <div class="grid2" style="margin-top:0">
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">${t('recQueue')}</h3><span class="chip">${waiting.length} ${t('waiting')}</span></div>
+   ${waiting.length?waiting.map(r=>receptionQueueCard(r,'waiting')).join(''):`<div class="empty">${ic('inbox',32)}<p>${t('recQueueEmpty')}</p></div>`}
+  </div>
+  <div class="card">
+   <h3>${t('recRecent')}</h3>
+   ${todayReqs.length?todayReqs.slice(0,10).map(r=>receptionQueueCard(r,r.status)).join(''):`<div class="empty">${ic('inbox',32)}<p>${t('empty')}</p></div>`}
+  </div>
+ </div>`;
+}
+function receptionQueueCard(r,status){
+ const p=pt(r.pid);if(!p)return '';
+ const statusMap={waiting:'waiting',accepted:'accepted',declined:'declined',done:'done'};
+ const labels={waiting:t('waiting'),accepted:t('accepted'),declined:t('declined'),done:t('done')};
+ return `<div class="req-card">
+  <span class="av">${initials(p.name)}</span>
+  <div class="pinfo"><b>${esc(p.name)}</b><small>${p.id} · ${age(p.dob)} yrs · ${p.gender} · Blood ${p.blood}</small>${r.note?`<small style="color:var(--amber)">📝 ${esc(r.note)}</small>`:''}</div>
+  <div style="text-align:end;display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+   <span class="req-status ${statusMap[status]||'waiting'}">${labels[status]||status}</span>
+   <small class="muted">${r.date} · ${r.time}</small>
+  </div>
+ </div>`;
+}
+function doReceptionSend(){
+ const v=($('#rec-id')?.value||'').trim();
+ const box=$('#rec-found');
+ if(!v){box.innerHTML='';return}
+ const p=findP(v);
+ if(!p){box.innerHTML=`<div class="note" style="display:block;background:#fdeaea;color:#b02a2a">${t('recNotFound')}</div>`;return}
+ const existing=DB.receptionQueue.find(r=>r.pid===p.id&&r.status==='waiting');
+ if(existing){box.innerHTML=`<div class="note" style="display:block;background:#fff4e0;color:#b36b00">${t('recAlreadyWaiting')}</div>`;return}
+ modal(`<h3>${t('recFound')}</h3>
+  <div class="card patbar" style="margin:12px 0"><span class="av">${initials(p.name)}</span><div><h3 style="margin:0">${esc(p.name)}</h3><small>${p.id} · ${age(p.dob)} yrs · ${p.gender} · Blood ${p.blood}</small></div><div class="grow"></div>${p.allergies.length?`<span class="chip bad">⚠ ${esc(p.allergies.join(', '))}</span>`:''}</div>
+  <label style="display:block;font-size:13px;color:var(--mu);margin-top:8px">${t('sendNote')}<textarea id="rec-note" rows="2" placeholder="${t('sendNotePh')}"></textarea></label>
+  <div class="acts"><button class="btn ghost" onclick="closeModal()">${t('cancel')}</button><button class="btn" onclick="confirmReceptionSend('${p.id}')">${ic('send',16)} ${t('recSend')}</button></div>`);
+}
+function confirmReceptionSend(pid){
+ const note=$('#rec-note')?.value?.trim()||'';
+ closeModal();
+ sendToDoctor(pid,null,note);
+ if($('#rec-id'))$('#rec-id').value='';
+ if($('#rec-found'))$('#rec-found').innerHTML='';
+}
+
+/* ---------- Doctor queue view ---------- */
+function doctorQueueView(){
+ const waiting=DB.receptionQueue.filter(r=>r.status==='waiting').sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ const accepted=DB.receptionQueue.filter(r=>r.status==='accepted'&&r.drId===S.user.id).sort((a,b)=>(b.acceptedAt||'').localeCompare(a.acceptedAt||''));
+ return `
+ <div class="tb"><span class="muted" style="align-self:center">${t('doctorQueueSub')}</span><div class="grow"></div><span class="chip bad">${waiting.length} ${t('waiting')}</span></div>
+ <div class="card" style="margin-bottom:18px">
+  <h3>${t('doctorQueue')}</h3>
+  ${waiting.length?waiting.map(r=>{
+    const p=pt(r.pid);if(!p)return '';
+    return `<div class="req-card">
+     <span class="av">${initials(p.name)}</span>
+     <div class="pinfo"><b>${esc(p.name)}</b><small>${p.id} · ${age(p.dob)} yrs · ${p.gender} · Blood ${p.blood}</small>${r.note?`<small style="color:var(--amber)">📝 ${esc(r.note)}</small>`:''}<small>${t('requestFrom')} ${r.date} · ${r.time}</small></div>
+     <div class="req-actions">
+      <button class="btn ok sm" onclick="acceptRequest('${r.id}')">${ic('check',14)} ${t('accept')}</button>
+      <button class="btn bad sm" onclick="declineRequest('${r.id}')">${ic('x',14)} ${t('decline')}</button>
+      <button class="btn ghost sm" onclick="openP('${p.id}')">${t('view')}</button>
+     </div>
+    </div>`;
+  }).join(''):`<div class="empty">${ic('inbox',32)}<p>${t('noRequests')}</p></div>`}
+ </div>
+ ${accepted.length?`<div class="card">
+   <h3>${t('accepted')}</h3>
+   ${accepted.map(r=>{
+     const p=pt(r.pid);if(!p)return '';
+     return `<div class="req-card">
+      <span class="av">${initials(p.name)}</span>
+      <div class="pinfo"><b>${esc(p.name)}</b><small>${p.id} · ${age(p.dob)} yrs · ${p.gender} · Blood ${p.blood}</small><small>${t('requestAccepted')} ${r.acceptedAt||''}</small></div>
+      <div class="req-actions">
+       <button class="btn sm" onclick="openP('${p.id}')">${t('view')}</button>
+       <button class="btn ghost sm" onclick="markDone('${r.id}')">${t('markDone')}</button>
+      </div>
+     </div>`;
+   }).join('')}
+  </div>`:''}
+ `;
+}
+
+/* ---------- Patient dashboard ---------- */
+function patientDashboard(){
+ const p=S.user;
+ const m=DB.prescriptions.filter(r=>r.pid===p.id).sort(byDate);
+ const c=x=>m.filter(r=>r.status===x).length;
+ const act=m.filter(r=>r.status==='Pending');
+ return `<div class="stats">${stat('Active prescriptions',c('Pending'),'pulse')}${stat(t('Dispensed'),c('Dispensed'),'pill')}${stat(t('Expired'),c('Expired'),'doc')}</div>
+ <div class="card" style="margin-bottom:18px"><h3>Hello, ${esc(p.name)}</h3><p>Medical ID: <b>${p.id}</b> · Blood group ${p.blood}</p><p style="margin-top:8px">${chips(p.allergies,'bad')}</p></div>
+ <h3>Current prescriptions</h3>${act.length?act.map(rxCard).join(''):`<div class="card">${empty('You have no active prescription')}</div>`}`;
+}
+
+/* ---------- Patient health file (read-only) ---------- */
+function patientHealthFile(){
+ const p=S.user;
+ return `<div class="hero"><span class="av lg">${initials(p.name)}</span><div><h2>${esc(p.name)}</h2><p>${p.id} · ${age(p.dob)} yrs · ${p.gender} · ${esc(p.wilaya)}</p></div><div class="grow"></div><span class="blood">${p.blood}</span></div>
+  <div class="grid2"><div class="card"><h3>Personal information</h3>${kv([['Date of birth',p.dob],['Phone',p.phone],['Email',p.email],['Address',p.address+', '+p.wilaya],['Registered',p.registered]])}</div>
+  <div class="card"><h3>Vitals &amp; emergency contact</h3>${kv([['Blood group',p.blood],['Height',p.height+' cm'],['Weight',p.weight+' kg'],['BMI',(p.weight/((p.height/100)**2)).toFixed(1)],['Emergency',`${p.emName} (${p.emRel}) · ${p.emPhone}`]])}</div>
+  <div class="card"><h3>Allergies</h3>${chips(p.allergies,'bad')}<h3 class="mt">Chronic diseases</h3>${chips(p.chronic,'')}</div>
+  <div class="card"><h3>Current medications</h3>${chips(p.meds,'')}<h3 class="mt">Medical history</h3><ul class="hist">${p.history.map(h=>`<li>${esc(h)}</li>`).join('')||'<li class="muted">None recorded</li>'}</ul></div></div>
+  <div class="card mt"><h3>Medical timeline</h3>${timeline(p)}</div>`;
+}
+
+/* ---------- Main views ---------- */
+const VIEWS={
+ dash(){
+  if(S.role==='patient')return patientDashboard();
+  if(S.role==='admin')return dashAdmin();
+  if(S.role==='reception')return receptionView();
+  if(S.role==='doctor'){
+   const m=DB.prescriptions.filter(r=>r.did===S.user.id);
+   const waiting=DB.receptionQueue.filter(r=>r.status==='waiting').length;
+   const alert=waiting?`<div class="queue-alert"><div class="ico">${ic('bell',20)}</div><div><b>${waiting} ${t('queueAlert')}</b><small>${t('doctorQueueSub')}</small></div><button class="btn sm" onclick="go('queue')">${ic('inbox',14)} ${t('viewQueue')}</button></div>`:'';
+   return `${alert}<div class="stats">${stat('My patients',new Set(m.map(r=>r.pid)).size,'users')}${stat('My prescriptions',m.length,'doc')}${stat(t('Pending'),m.filter(r=>r.status==='Pending').length,'pulse')}${stat(t('Dispensed'),m.filter(r=>r.status==='Dispensed').length,'pill')}</div><div class="card" style="margin-bottom:16px"><h3>Find a patient</h3><div class="tb" style="margin:0"><input id="dq" class="search" placeholder="${t('search')}" onkeydown="if(event.key==='Enter')quickOpen(this.value)"><button class="btn" onclick="quickOpen($('#dq').value)">${ic('search',16)} Search</button><button class="btn ghost" onclick="newRx()">${ic('plus',16)} ${t('newRx')}</button></div></div><div class="card"><h3>Recent prescriptions</h3>${rxTable(m.sort(byDate).slice(0,6))}</div>`}
+  const mine=DB.prescriptions.filter(r=>r.phId===S.user.id);
+  return `<div class="stats">${stat('Awaiting dispensing',cnt('Pending'),'pulse')}${stat('Dispensed by us',mine.length,'pill')}${stat(t('Expired'),cnt('Expired'),'doc')}</div><div class="card" style="margin-bottom:16px"><h3>${t('lookup')}</h3>${lookupBox()}</div><div class="card"><h3>Recently dispensed here</h3>${rxTable(mine.sort(byDate).slice(0,6))}</div>`},
+ patients(){return `<div class="tb">${S.role==='admin'?wSel():''}<input class="search" placeholder="${t('search')}" value="${esc(S.q)}" oninput="S.q=this.value;$('#tbl').innerHTML=pRows()" onkeydown="if(event.key==='Enter')quickOpen(this.value)"><button class="btn ghost" onclick="quickOpen($('.search').value)">${ic('search',16)} Open</button>${S.role==='admin'?`<button class="btn" onclick="editP()">${ic('plus',16)} ${t('add')}</button>`:''}</div><div class="card" id="tbl">${pRows()}</div>`},
+ patient(){const p=pt(S.pid);if(!p)return empty();const rx=DB.prescriptions.filter(r=>r.pid===p.id).sort(byDate);
+  return `${S.role==='patient'?'':`<button class="btn ghost sm" onclick="go('patients')">← ${t('patients')}</button>`}<div class="hero"><span class="av lg">${initials(p.name)}</span><div><h2>${esc(p.name)}</h2><p>${p.id} · ${age(p.dob)} yrs · ${p.gender} · ${esc(p.wilaya)}</p></div><div class="grow"></div><span class="blood">${p.blood}</span>${S.role==='doctor'?`<button class="btn" onclick="newRx('${p.id}')">${ic('plus',16)} ${t('newRx')}</button><button class="btn ghost" onclick="editHealth('${p.id}')">Edit health details</button>`:''}${S.role==='admin'?`<button class="btn ghost" onclick="editP('${p.id}')">${t('edit')}</button><button class="btn ghost" onclick="regenCode('${p.id}')">New access code</button>`:''}</div>
+  <div class="grid2"><div class="card"><h3>Personal information</h3>${kv([['Date of birth',p.dob],['Phone',p.phone],['Email',p.email],['Address',p.address+', '+p.wilaya],['Registered',p.registered],...(S.role==='admin'?[['Access code',p.code]]:[])])}</div>
+  <div class="card"><h3>Vitals &amp; emergency contact</h3>${kv([['Blood group',p.blood],['Height',p.height+' cm'],['Weight',p.weight+' kg'],['BMI',(p.weight/((p.height/100)**2)).toFixed(1)],['Emergency',`${p.emName} (${p.emRel}) · ${p.emPhone}`]])}</div>
+  <div class="card"><h3>Allergies</h3>${chips(p.allergies,'bad')}<h3 class="mt">Chronic diseases</h3>${chips(p.chronic,'')}</div>
+  <div class="card"><h3>Current medications</h3>${chips(p.meds,'')}<h3 class="mt">Medical history</h3><ul class="hist">${p.history.map(h=>`<li>${esc(h)}</li>`).join('')||'<li class="muted">None recorded</li>'}</ul></div></div>
+  <div class="card mt"><div class="tb" style="margin:0 0 14px"><h3 style="margin:0;align-self:center">Medical timeline</h3><div class="grow"></div>${S.role==='doctor'?`<button class="btn ghost sm" onclick="addVisit('${p.id}')">${ic('plus',14)} Add consultation</button>`:''}</div>${timeline(p)}</div><div class="card mt"><h3>${t('prescriptions')}</h3>${rxTable(rx)}</div>`},
+ myhealth(){return patientHealthFile()},
+ doctors:()=>entView('doctors'),pharmacies:()=>entView('pharmacies'),
+ rx(){if(S.role==='patient'){const m=DB.prescriptions.filter(r=>r.pid===S.user.id&&(S.f==='all'||r.status===S.f)).sort(byDate);return `<div class="tb"><select onchange="S.f=this.value;render()">${['all','Pending','Dispensed','Expired'].map(x=>`<option value="${x}" ${S.f===x?'selected':''}>${x==='all'?'All prescriptions (current & previous)':t(x)}</option>`).join('')}</select></div>${m.length?m.map(rxCard).join(''):`<div class="card">${empty()}</div>`}`}
+  return `<div class="tb">${S.role==='admin'?wSel():''}<input class="search" placeholder="Search patient, Rx ID or doctor…" value="${esc(S.q)}" oninput="S.q=this.value;$('#tbl').innerHTML=rxRows()"><select onchange="S.f=this.value;$('#tbl').innerHTML=rxRows()">${['all','Pending','Dispensed','Expired'].map(s=>`<option value="${s}" ${S.f===s?'selected':''}>${s==='all'?'All statuses':t(s)}</option>`).join('')}</select>${S.role==='doctor'?`<button class="btn" onclick="newRx()">${ic('plus',16)} ${t('newRx')}</button>`:''}</div><div class="card" id="tbl">${rxRows()}</div>`},
+ history:()=>{
+  const k=S.role==='doctor'?'doctors':'pharmacies';
+  const id=S.user.id;
+  return `<div class="hist-intro" style="margin-bottom:14px"><h3 style="margin:0">${t('histTitle')}</h3><p class="muted" style="font-size:13px">${t('histSub')}</p></div>${histHtml(k,id)}`;
+ },
+ lookup:()=>lookupBox()+lookupRes(),
+ queue:()=>doctorQueueView(),
+ lang(){
+  return `<div class="lang-page">
+   <button class="btn ghost sm lang-back" onclick="go('dash')">${ic('arrowLeft',16)} ${t('back')}</button>
+   <h2>${t('languageSettings')}</h2>
+   <p class="sub">${t('languageSettingsSub')}</p>
+   <div class="lang-options">
+    ${Object.entries(LANGS).map(([c,n])=>`<div class="lang-option ${S.lang===c?'on':''}" onclick="setLang('${c}')">
+      <div class="flag ${c}">${LANG_FLAGS[c]}</div>
+      <div class="info"><b>${n}</b><small>${t('lang_'+c+'_desc')}</small></div>
+      <div class="check">${S.lang===c?ic('check',14):''}</div>
+    </div>`).join('')}
+   </div>
+   <p class="lang-note">Sihati-dz — ${S.lang==='ar'?'منصة صحية رقمية':S.lang==='fr'?'Plateforme de santé numérique':'Digital Healthcare Platform'}</p>
+  </div>`;
+ }
+};
+
+/* ---------- Shell ---------- */
+const NAV={admin:[['dash','grid'],['patients','users'],['doctors','user'],['pharmacies','store'],['rx','doc']],
+doctor:[['dash','grid'],['queue','inbox'],['patients','users'],['rx','doc'],['history','pulse']],
+pharmacy:[['dash','grid'],['lookup','search'],['history','pulse']],
+patient:[['dash','grid'],['rx','doc'],['myhealth','user']],
+reception:[['dash','grid']]};
+const NL={dash:'dashboard',patient:'patients',patients:'patients',doctors:'doctors',pharmacies:'pharmacies',rx:'prescriptions',lookup:'lookup',history:'history',lang:'languageSettings',queue:'doctorQueue',myhealth:'myHealthFile'};
+const RD={admin:'users',doctor:'user',pharmacy:'store',patient:'doc',reception:'inbox'};
+const lab=v=>S.role==='patient'&&v==='myhealth'?t('myHealthFile'):t(NL[v]);
+const ROLES=['admin','doctor','reception','pharmacy','patient'];
+const pushHash=h=>{if(location.hash!==h&&!(h==='#/'&&!location.hash)){try{history.pushState(null,'',h)}catch(e){location.hash=h}}};
+
+const langLink=()=>`<a class="${S.view==='lang'?'on':''}" onclick="go('lang')" style="margin-top:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px">${ic('globe')}<span>${t('languageSettings')}</span></a>`;
+
+/* ---------- Home page (no language switcher) ---------- */
+function homePage(){
+ $('#app').innerHTML=`<div class="login"><div class="lbox" style="width:min(760px,100%)">
+  <div class="lt"><div class="brand" style="padding:0;color:var(--navy)">${ic('plus',24)}<b>Sihati-dz</b></div></div>
+  <h2 style="text-align:center">${t('tagline')}</h2>
+  <p class="muted" style="text-align:center;margin-top:4px">${t('choose')}</p>
+  <div class="home-grid">
+   ${ROLES.map(r=>`<a class="home-role" href="#/${r}"><span class="ico">${ic(RD[r],26)}</span><b>${t(r)}</b><small>${t('rd_'+r)}</small></a>`).join('')}
+  </div>
+  <p class="note2">${t('note')}</p>
+ </div></div>`;
+}
+
+/* ---------- Clean login forms (no language switcher) ---------- */
+const SHOW_DEMO=true;
+function loginPage(r){
+ if(r==='reception'){
+  $('#app').innerHTML=`<div class="login"><div class="login-wrap"><div class="login-card">
+   <div class="lc-brand">${ic('inbox',30)}</div>
+   <h2 class="lc-title">${t('reception')}</h2>
+   <p class="lc-sub">${t('rd_reception')}</p>
+   <div class="reception-entry">
+    <button class="btn" onclick="enterReception()">${t('enterReception')}</button>
+   </div>
+   <p class="lc-hint" style="text-align:center;margin-top:14px">${t('receptionNoLogin')}</p>
+   <p class="lc-note">${t('note')}</p>
+  </div></div></div>`;
+  return;
+ }
+
+ const pat=r==='patient';
+ const h=pat?DB.patients[0]:({admin:DB.admins,doctor:DB.doctors,pharmacy:DB.pharmacies})[r][0];
+ const demo=pat?`${h.id} / ${h.code}`:`${r==='pharmacy'?h.pharmacist:h.name} / ${h.password}`;
+
+ const nameLabel = pat?t('loginNamePatient')
+  : r==='doctor'?t('loginNameDoctor')
+  : r==='pharmacy'?t('loginNamePharmacy')
+  : t('loginNameAdmin');
+ const namePlaceholder = pat?'SID-2025-10482'
+  : r==='doctor'?'e.g. Ahmed Benali'
+  : r==='pharmacy'?'e.g. Karim Haddad'
+  : 'e.g. Admin';
+ const passLabel = pat?t('loginCode'):t('loginPass');
+
+ $('#app').innerHTML=`<div class="login"><div class="login-wrap">
+  <form class="login-card" onsubmit="return doLogin('${r}')">
+   <a class="lc-back" href="#/"><span style="display:inline-flex">${ic('arrowLeft',16)}</span> ${t('loginBack')}</a>
+   <div class="lc-brand">${ic('plus',30)}</div>
+   <h2 class="lc-title">${t(r)}</h2>
+   <p class="lc-sub">${t('loginTitle')} · Sihati-dz</p>
+
+   <div class="lc-field">
+    <label for="lu">${nameLabel}</label>
+    <input id="lu" autocomplete="off" placeholder="${namePlaceholder}">
+   </div>
+
+   <div class="lc-field">
+    <label for="lp">${passLabel}</label>
+    <input id="lp" type="password" autocomplete="new-password" placeholder="${pat?'5 digits':'••••••'}" ${pat?'inputmode="numeric" maxlength="5"':''}>
+   </div>
+
+   ${r==='doctor'?`<p class="lc-hint">${t('loginNoDr')}</p>`:''}
+
+   <div class="lc-err" id="le"></div>
+
+   <button class="btn lc-btn">${ic('lock',16)} ${t('loginSubmit')}</button>
+
+   ${SHOW_DEMO?`<div class="lc-demo">${t('loginDemo')}: <b>${esc(demo)}</b></div>`:''}
+   <p class="lc-note">${t('note')}</p>
+  </form>
+ </div></div>`;
+ $('#lu').focus();
+}
+
+const enterReception=()=>{
+ const u={id:'REC-1',name:'Reception Desk',role:'reception'};
+ Object.assign(S,{role:'reception',route:'reception',user:u,view:'dash',q:'',f:'all',w:'all',pid:null});render();
+}
+
+function doctorNameMatch(stored, input){
+ const norm=s=>s.toLowerCase().replace(/^dr\.?\s+/,'').replace(/\s+/g,' ').trim();
+ return norm(stored)===norm(input);
+}
+function doLogin(r){
+ const u=$('#lu').value.trim(),p=$('#lp').value,e=$('#le');
+ if(!u||!p){e.textContent='Please fill in both fields';return false}
+ let user;
+ if(r==='patient'){
+  const x=DB.patients.find(x=>x.id.toLowerCase()===u.toLowerCase());
+  if(/^\d{5}$/.test(p)&&x&&x.code===p)user=x;
+ }
+ else if(r==='doctor'){
+  if(/^dr\.?\s+/i.test(u)){e.textContent='Please enter your name without the "Dr." prefix.';return false}
+  user=DB.doctors.find(x=>doctorNameMatch(x.name,u)&&x.password===p);
+  if(user&&/^dr\.?\s+/i.test(user.name)){user.name=user.name.replace(/^dr\.?\s+/i,'');}
+ }
+ else {
+  const n=x=>x.toLowerCase().replace(/^dr\.?\s+/,'').replace(/\s+/g,' ').trim();
+  user=({admin:DB.admins,pharmacy:DB.pharmacies})[r].find(x=>n(r==='pharmacy'?x.pharmacist:x.name)===n(u)&&x.password===p);
+ }
+ if(!user){
+  e.textContent = r==='patient'?'Medical ID or access code is incorrect'
+   : r==='doctor'?'Full name or password is incorrect (no "Dr." prefix)'
+   : 'Full name or password is incorrect';
+  return false;
+ }
+ if(user.status==='Suspended'){e.textContent='This account is suspended. Contact the administrator.';return false}
+ Object.assign(S,{role:r,route:r,user,view:'dash',q:'',f:'all',w:'all',pid:r==='patient'?user.id:S.pid});
+ render();
+ return false;
+}
+
+const logout=()=>{S.role=null;S.user=null;S.q='';S.lq='';render()};
+function sync(){const [r,v,id]=location.hash.replace(/^#\/?/,'').split('/');S.route=ROLES.includes(r)?r:'home';
+ if(S.role&&S.role!==S.route){S.role=null;S.user=null}
+ if(S.role){
+  const allowed = NAV[S.role].map(n=>n[0]).concat(['patient','lang','myhealth']);
+  S.view = allowed.includes(v) ? v : 'dash';
+  S.pid=S.role==='patient'?S.user.id:id?decodeURIComponent(id):S.pid;
+ }
+ render()}
+
+function navHtml(){
+ const waiting = waitingReqs().length;
+ return NAV[S.role].map(([v,i])=>{
+  const on = S.view===v||(v==='patients'&&S.view==='patient')||(v==='myhealth'&&S.view==='myhealth');
+  const badge = (v==='queue' && waiting && S.role==='doctor') ? `<span class="nav-badge ${waiting>0?'pulse':''}">${waiting}</span>` : '';
+  return `<a class="${on?'on':''}" onclick="go('${v}')">${ic(i)}<span>${lab(v)}</span>${badge}</a>`;
+ }).join('');
+}
+
+function render(){
+ closeModal();expire();
+ if(!S.role){S.route==='home'?homePage():loginPage(S.route);pushHash(S.route==='home'?'#/':'#/'+S.route);return}
+ const u=S.user;pushHash(`#/${S.role}/${S.view}${S.view==='patient'?'/'+encodeURIComponent(S.pid):''}`);
+ $('#app').innerHTML=`<div class="shell"><aside class="side ${S.menu?'open':''}"><div class="brand">${ic('plus',22)}<b>Sihati-dz</b></div><nav>${navHtml()}</nav>${langLink()}<a class="out" onclick="logout()">${ic('out')}<span>${t('logout')}</span></a></aside><div class="main"><header><button class="ib menu" onclick="S.menu=!S.menu;render()">${ic('menu',22)}</button><h1>${lab(S.view)}</h1><div class="grow"></div><div class="user"><span class="av">${initials(u.name)}</span><div><b>${esc(u.name)}</b><small>${t(S.role)}</small></div></div></header><section class="content">${VIEWS[S.view]()}</section><footer>${t('note')}</footer></div></div>`;
+}
+window.addEventListener('hashchange',sync);sync();
+</script>
+</body>
+</html>

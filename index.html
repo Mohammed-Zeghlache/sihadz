@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sihati-dz — Digital Healthcare Platform</title>
+<title>Wasla — Digital Healthcare Platform</title>
 <style>
 :root{--navy:#0b1f3a;--navy2:#13305c;--blue:#2f80ed;--sky:#eaf3ff;--bg:#f4f7fb;--line:#e1e8f2;--tx:#12263f;--mu:#6b7c93;--ok:#12a36b;--bad:#d64545;--r:14px;--amber:#e69a1a;--amber-bg:#fff4e0}
 *{box-sizing:border-box;margin:0}
@@ -498,7 +498,7 @@ function rxCard(r){const p=pt(r.pid),d=dr(r.did);
  :r.status==='Dispensed'?`<small class="okt">✔ Dispensed on ${r.disp} by ${esc(phm(r.phId)?.name||'—')}. Cannot be dispensed again.</small>`:'<small class="badt">This prescription has expired and cannot be dispensed.</small>';
  return `<div class="card rxc"><div class="rxh"><div><h3 style="margin:0">${r.id} ${badge(r.status)}</h3><small>Issued ${r.date}${r.time?' '+r.time:''} · Valid until ${until(r)} · ${esc(p.name)} (${p.id})</small>${r.dx?`<br><small>Diagnosis: ${esc(r.dx)}</small>`:''}</div><div class="rxd"><b>${esc(d.name)}</b><small>${esc(d.specialty)} · ${d.phone}</small></div></div><div class="tw"><table><thead><tr><th>Medication</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Instructions</th></tr></thead><tbody>${r.items.map(i=>`<tr><td><b>${esc(i.name)}</b></td><td>${esc(i.dose)}</td><td>${esc(i.freq)}</td><td>${esc(i.duration)}</td><td>${esc(i.notes||'—')}</td></tr>`).join('')}</tbody></table></div><div class="rxf">${foot}</div></div>`}
 function ordonnance(r){const p=pt(r.pid),d=dr(r.did);
- return `<div class="ord"><div class="oh"><div><b style="font-size:17px">${esc(d.name)}</b><br><small>${esc(d.specialty)} · ${d.phone} · ${esc(d.email)}</small></div><div class="ol">${ic('plus',24)} Sihati-dz</div></div><div class="om"><span>Rx N° <b>${r.id}</b></span><span>Issued: <b>${r.date}${r.time?' '+r.time:''}</b></span><span>Valid until: <b>${until(r)}</b></span><span>${badge(r.status)}</span></div><p><b>Patient:</b> ${esc(p.name)} · ${p.id} · ${age(p.dob)} yrs · ${p.gender} · Blood ${p.blood}</p>${p.allergies.length?`<p class="badt"><b>Allergies:</b> ${esc(p.allergies.join(', '))}</p>`:''}${r.dx?`<p><b>Diagnosis:</b> ${esc(r.dx)}</p>`:''}<ol class="omd">${r.items.map(i=>`<li><b>${esc(i.name)} — ${esc(i.dose)}</b><br>${esc(i.freq)} · for ${esc(i.duration)}${i.notes?`<br><i class="muted">${esc(i.notes)}</i>`:''}</li>`).join('')}</ol>${r.note?`<p><b>Note to pharmacist:</b> ${esc(r.note)}</p>`:''}<div class="osg"><small>${r.status==='Dispensed'?'✔ Dispensed '+r.disp+' by '+esc(phm(r.phId)?.name||''):'Digitally issued via Sihati-dz (demo document)'}</small><div style="text-align:end"><small>Doctor's signature</small><br><b>${esc(d.name)}</b></div></div></div>`}
+ return `<div class="ord"><div class="oh"><div><b style="font-size:17px">${esc(d.name)}</b><br><small>${esc(d.specialty)} · ${d.phone} · ${esc(d.email)}</small></div><div class="ol">${ic('plus',24)} Wasla</div></div><div class="om"><span>Rx N° <b>${r.id}</b></span><span>Issued: <b>${r.date}${r.time?' '+r.time:''}</b></span><span>Valid until: <b>${until(r)}</b></span><span>${badge(r.status)}</span></div><p><b>Patient:</b> ${esc(p.name)} · ${p.id} · ${age(p.dob)} yrs · ${p.gender} · Blood ${p.blood}</p>${p.allergies.length?`<p class="badt"><b>Allergies:</b> ${esc(p.allergies.join(', '))}</p>`:''}${r.dx?`<p><b>Diagnosis:</b> ${esc(r.dx)}</p>`:''}<ol class="omd">${r.items.map(i=>`<li><b>${esc(i.name)} — ${esc(i.dose)}</b><br>${esc(i.freq)} · for ${esc(i.duration)}${i.notes?`<br><i class="muted">${esc(i.notes)}</i>`:''}</li>`).join('')}</ol>${r.note?`<p><b>Note to pharmacist:</b> ${esc(r.note)}</p>`:''}<div class="osg"><small>${r.status==='Dispensed'?'✔ Dispensed '+r.disp+' by '+esc(phm(r.phId)?.name||''):'Digitally issued via Sihati-dz (demo document)'}</small><div style="text-align:end"><small>Doctor's signature</small><br><b>${esc(d.name)}</b></div></div></div>`}
 const showRx=id=>{const r=DB.prescriptions.find(x=>x.id===id);modal(ordonnance(r)+`<div class="acts"><button class="btn ghost" onclick="closeModal()">Close</button><button class="btn ghost" onclick="window.print()">Print</button>${S.role==='pharmacy'&&r.status==='Pending'?`<button class="btn" onclick="dispense('${id}')">${t('dispense')}</button>`:''}</div>`,'wide')};
 function dispense(id){const r=DB.prescriptions.find(x=>x.id===id);
  if(r.status!=='Pending')return toast('This prescription was already '+r.status.toLowerCase(),'e');
@@ -924,7 +924,7 @@ const VIEWS={
       <div class="check">${S.lang===c?ic('check',14):''}</div>
     </div>`).join('')}
    </div>
-   <p class="lang-note">Sihati-dz — ${S.lang==='ar'?'منصة صحية رقمية':S.lang==='fr'?'Plateforme de santé numérique':'Digital Healthcare Platform'}</p>
+   <p class="lang-note">Wasla — ${S.lang==='ar'?'منصة صحية رقمية':S.lang==='fr'?'Plateforme de santé numérique':'Digital Healthcare Platform'}</p>
   </div>`;
  }
 };
@@ -946,7 +946,7 @@ const langLink=()=>`<a class="${S.view==='lang'?'on':''}" onclick="go('lang')" s
 /* ---------- Home page (no language switcher) ---------- */
 function homePage(){
  $('#app').innerHTML=`<div class="login"><div class="lbox" style="width:min(760px,100%)">
-  <div class="lt"><div class="brand" style="padding:0;color:var(--navy)">${ic('plus',24)}<b>Sihati-dz</b></div></div>
+  <div class="lt"><div class="brand" style="padding:0;color:var(--navy)">${ic('plus',24)}<b>Wasla</b></div></div>
   <h2 style="text-align:center">${t('tagline')}</h2>
   <p class="muted" style="text-align:center;margin-top:4px">${t('choose')}</p>
   <div class="home-grid">
@@ -992,7 +992,7 @@ function loginPage(r){
    <a class="lc-back" href="#/"><span style="display:inline-flex">${ic('arrowLeft',16)}</span> ${t('loginBack')}</a>
    <div class="lc-brand">${ic('plus',30)}</div>
    <h2 class="lc-title">${t(r)}</h2>
-   <p class="lc-sub">${t('loginTitle')} · Sihati-dz</p>
+   <p class="lc-sub">${t('loginTitle')} · Wasla</p>
 
    <div class="lc-field">
     <label for="lu">${nameLabel}</label>
@@ -1078,7 +1078,7 @@ function render(){
  closeModal();expire();
  if(!S.role){S.route==='home'?homePage():loginPage(S.route);pushHash(S.route==='home'?'#/':'#/'+S.route);return}
  const u=S.user;pushHash(`#/${S.role}/${S.view}${S.view==='patient'?'/'+encodeURIComponent(S.pid):''}`);
- $('#app').innerHTML=`<div class="shell"><aside class="side ${S.menu?'open':''}"><div class="brand">${ic('plus',22)}<b>Sihati-dz</b></div><nav>${navHtml()}</nav>${langLink()}<a class="out" onclick="logout()">${ic('out')}<span>${t('logout')}</span></a></aside><div class="main"><header><button class="ib menu" onclick="S.menu=!S.menu;render()">${ic('menu',22)}</button><h1>${lab(S.view)}</h1><div class="grow"></div><div class="user"><span class="av">${initials(u.name)}</span><div><b>${esc(u.name)}</b><small>${t(S.role)}</small></div></div></header><section class="content">${VIEWS[S.view]()}</section><footer>${t('note')}</footer></div></div>`;
+ $('#app').innerHTML=`<div class="shell"><aside class="side ${S.menu?'open':''}"><div class="brand">${ic('plus',22)}<b>Wasla</b></div><nav>${navHtml()}</nav>${langLink()}<a class="out" onclick="logout()">${ic('out')}<span>${t('logout')}</span></a></aside><div class="main"><header><button class="ib menu" onclick="S.menu=!S.menu;render()">${ic('menu',22)}</button><h1>${lab(S.view)}</h1><div class="grow"></div><div class="user"><span class="av">${initials(u.name)}</span><div><b>${esc(u.name)}</b><small>${t(S.role)}</small></div></div></header><section class="content">${VIEWS[S.view]()}</section><footer>${t('note')}</footer></div></div>`;
 }
 window.addEventListener('hashchange',sync);sync();
 </script>
